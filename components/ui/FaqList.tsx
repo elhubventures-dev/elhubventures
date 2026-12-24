@@ -37,7 +37,7 @@ function HighlightText({ text, terms }: { text: string; terms: string[] }) {
 
 export function FaqList({
   items = FAQS,
-  searchable = false,
+  searchable = true,
   searchPlaceholder = "Search questions and answers...",
 }: {
   items?: readonly FaqItem[];
@@ -129,6 +129,12 @@ export function FaqList({
               type="search"
               value={query}
               onChange={(event) => handleQueryChange(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && query) {
+                  event.preventDefault();
+                  handleQueryChange("");
+                }
+              }}
               placeholder={searchPlaceholder}
               aria-label="Search frequently asked questions"
               className="w-full border border-rule bg-paper py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted transition-colors focus-visible:border-gold focus-visible:outline-none"
