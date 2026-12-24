@@ -5,6 +5,7 @@ import { CaseStudyExplorer } from "@/components/interactive/CaseStudyExplorer";
 import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer";
 import { ProcessExplorer } from "@/components/interactive/ProcessExplorer";
 import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
+import { TestimonialReviewModal } from "@/components/interactive/TestimonialReviewModal";
 import { CertificateButton } from "@/components/layout/CertificateButton";
 import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -27,7 +28,6 @@ import {
   RESOURCE_HIGHLIGHTS,
   SEO_PILLARS,
   TEAM,
-  TESTIMONIALS,
   TRUST_LOGOS,
   TRUST_NOTES,
   WHY_POINTS,
@@ -307,23 +307,7 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <div className="space-y-4 border-t border-rule pt-6">
-                <p className="text-xs font-semibold tracking-[0.1em] text-gold">
-                  Executive Perspectives
-                </p>
-                <div className="divide-y divide-rule border-y border-rule">
-                  {TESTIMONIALS.map((item) => (
-                    <blockquote key={item.name} className="py-4">
-                      <p className="font-display text-base leading-relaxed text-ink">
-                        “{item.quote}”
-                      </p>
-                      <footer className="mt-2 text-xs text-ink-muted">
-                        <strong className="font-semibold text-ink">{item.name}</strong> · {item.role}
-                      </footer>
-                    </blockquote>
-                  ))}
-                </div>
-              </div>
+              <TestimonialReviewModal showPreviewQuotes />
             </div>
           </div>
         </Container>

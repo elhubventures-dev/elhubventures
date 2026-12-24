@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseStudyExplorer } from "@/components/interactive/CaseStudyExplorer";
 import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
+import { TestimonialReviewModal } from "@/components/interactive/TestimonialReviewModal";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -40,6 +41,15 @@ export default function CaseStudiesPage() {
       <section className="py-20">
         <Container>
           <CaseStudyExplorer />
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.1em] text-gold">Client Perspectives</p>
+              <p className="mt-1 text-sm text-ink-muted">
+                Browse executive feedback filtered by industry and service discipline.
+              </p>
+            </div>
+            <TestimonialReviewModal triggerLabel="Open client reviews" />
+          </div>
         </Container>
       </section>
 

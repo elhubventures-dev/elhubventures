@@ -385,6 +385,176 @@ export const TESTIMONIALS = [
   },
 ] as const;
 
+export type ReviewIndustry =
+  | "Fintech"
+  | "Healthcare"
+  | "E-Commerce"
+  | "Enterprise SaaS"
+  | "Cloud & Logistics";
+
+export type ReviewDiscipline =
+  | "Web & SaaS"
+  | "Mobile"
+  | "UI/UX Design"
+  | "Cloud & DevOps"
+  | "SEO & Growth";
+
+export type ClientReview = {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  organization: string;
+  location: string;
+  industry: ReviewIndustry;
+  discipline: ReviewDiscipline;
+  serviceKey: "web" | "mobile" | "uiux" | "cloud" | "seo";
+  engagement: string;
+  outcomeMetric: string;
+  quote: string;
+};
+
+export const REVIEW_INDUSTRIES: readonly ("All" | ReviewIndustry)[] = [
+  "All",
+  "Fintech",
+  "Healthcare",
+  "E-Commerce",
+  "Enterprise SaaS",
+  "Cloud & Logistics",
+] as const;
+
+export const REVIEW_DISCIPLINES: readonly ("All" | ReviewDiscipline)[] = [
+  "All",
+  "Web & SaaS",
+  "Mobile",
+  "UI/UX Design",
+  "Cloud & DevOps",
+  "SEO & Growth",
+] as const;
+
+export const CLIENT_REVIEWS: readonly ClientReview[] = [
+  {
+    id: "fintrack-web",
+    initials: "AO",
+    name: "Adebayo Ogunlesi",
+    role: "Chief Executive Officer",
+    organization: "FinTrack Pro",
+    location: "Abuja, Nigeria",
+    industry: "Fintech",
+    discipline: "Web & SaaS",
+    serviceKey: "web",
+    engagement: "Fixed-scope platform rebuild · 14 weeks",
+    outcomeMetric: "+68% trial conversion · 1.3s median load",
+    quote:
+      "EL-HUB didn't just build our app — they engineered our market entry. Cutting dashboard load times from nearly five seconds to 1.3 seconds transformed trial conversion in the very first quarter.",
+  },
+  {
+    id: "healthpulse-mobile",
+    initials: "NK",
+    name: "Ngozi Kalu",
+    role: "Founder",
+    organization: "HealthPulse Labs",
+    location: "Toronto, Canada",
+    industry: "Healthcare",
+    discipline: "Mobile",
+    serviceKey: "mobile",
+    engagement: "Cross-platform MVP · 8 weeks",
+    outcomeMetric: "iOS & Android launch in 8 weeks · 4.8 store rating",
+    quote:
+      "From architecture discovery to App Store launch in eight weeks. The cross-platform mobile quality felt completely native, and every sprint demo arrived on schedule with zero hand-holding.",
+  },
+  {
+    id: "marketedge-cloud",
+    initials: "EM",
+    name: "Emmanuel Mensah",
+    role: "Chief Technology Officer",
+    organization: "MarketEdge Commerce",
+    location: "Birmingham, UK",
+    industry: "E-Commerce",
+    discipline: "Cloud & DevOps",
+    serviceKey: "cloud",
+    engagement: "Infrastructure & checkout scale · 10 weeks",
+    outcomeMetric: "10x peak traffic capacity · −35% cloud spend",
+    quote:
+      "Our multi-vendor marketplace handled ten times our promotional traffic with zero downtime. Their Kubernetes and checkout architecture decisions saved us months of costly refactoring.",
+  },
+  {
+    id: "healthpulse-seo",
+    initials: "DR",
+    name: "Dr. Chidi Nwosu",
+    role: "Head of Growth",
+    organization: "CareBridge Diagnostics",
+    location: "Abuja, Nigeria",
+    industry: "Healthcare",
+    discipline: "SEO & Growth",
+    serviceKey: "seo",
+    engagement: "Technical SEO & GEO retainer · 6 months",
+    outcomeMetric: "+214% organic sessions · +51% booked consultations",
+    quote:
+      "Unlike agencies that hand over generic audit spreadsheets, EL-HUB fixed our crawl architecture, Core Web Vitals, and schema directly in code. Organic search is now our highest-margin patient channel.",
+  },
+  {
+    id: "teamsync-uiux",
+    initials: "SM",
+    name: "Sarah MacAllister",
+    role: "VP of Product",
+    organization: "TeamSync Systems",
+    location: "Ontario, Canada",
+    industry: "Enterprise SaaS",
+    discipline: "UI/UX Design",
+    serviceKey: "uiux",
+    engagement: "Design system & workflow redesign · 6 weeks",
+    outcomeMetric: "−91% approval latency · 89% field adoption",
+    quote:
+      "They interviewed our field supervisors before touching Figma, stripped away three layers of unnecessary navigation, and delivered a token-based design system our engineers adopted overnight.",
+  },
+  {
+    id: "novacloud-devops",
+    initials: "BT",
+    name: "Benoit Tchakounte",
+    role: "Director of Engineering",
+    organization: "NovaCloud Logistics",
+    location: "Limbe, Cameroon",
+    industry: "Cloud & Logistics",
+    discipline: "Cloud & DevOps",
+    serviceKey: "cloud",
+    engagement: "Dedicated engineering squad · 4 months",
+    outcomeMetric: "99.96% uptime · Weekly zero-downtime releases",
+    quote:
+      "Moving our regional dispatch tooling to automated Terraform pipelines and containerized services eliminated Friday release freezes. Handover documentation was clean enough for our internal team to own immediately.",
+  },
+  {
+    id: "kora-fintech-ux",
+    initials: "TO",
+    name: "Tunde Oladipo",
+    role: "Head of Digital Banking",
+    organization: "Meridian Pay",
+    location: "Lagos, Nigeria",
+    industry: "Fintech",
+    discipline: "UI/UX Design",
+    serviceKey: "uiux",
+    engagement: "Onboarding UX & conversion audit · 5 weeks",
+    outcomeMetric: "+44% KYC completion rate",
+    quote:
+      "We were losing nearly half of business applicants during onboarding. EL-HUB reworked the step-by-step verification flow with clear micro-copy and instant validation, lifting completed accounts by 44%.",
+  },
+  {
+    id: "verve-commerce-seo",
+    initials: "CH",
+    name: "Claire Henderson",
+    role: "Commercial Director",
+    organization: "Alder & Loom Retail",
+    location: "London, UK",
+    industry: "E-Commerce",
+    discipline: "SEO & Growth",
+    serviceKey: "seo",
+    engagement: "Commerce storefront + SEO migration · 12 weeks",
+    outcomeMetric: "+42% checkout completion · Top 3 for 19 category terms",
+    quote:
+      "Replatforming an active storefront usually risks search traffic. EL-HUB preserved every canonical redirect, accelerated category pages under two seconds, and grew organic revenue immediately after launch.",
+  },
+] as const;
+
 export const PARTNER_BADGES = [
   "AWS Partner Network",
   "Google Analytics Certified Team",
