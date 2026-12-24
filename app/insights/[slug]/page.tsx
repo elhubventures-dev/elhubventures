@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { getPost, getPostHtml } from "@/lib/posts";
-import { pageMetadata, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -73,10 +74,10 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
       <Breadcrumbs items={crumbs} />
       <article>
         <PageHero
-          eyebrow="Technical insight"
+          eyebrow="Technical Insight"
           title={post.topic}
           pullQuote={pullQuote}
-          meta={`Published ${post.publishDate}${post.keyword ? ` · ${post.keyword}` : ""} · Last updated ${post.publishDate}`}
+          meta={`Published ${post.publishDate}${post.keyword ? ` · ${post.keyword}` : ""}`}
           narrow
         />
         <AnswerCapsule>
@@ -85,22 +86,32 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
         </AnswerCapsule>
         <Container className="py-16">
           <div className="prose-insight" dangerouslySetInnerHTML={{ __html: html }} />
-          <aside className="mt-16 max-w-[42rem] border-y border-rule py-8">
-            <h2 className="font-display text-xl text-ink">Explore further</h2>
-            <ul className="mt-4 space-y-2 text-ink-muted">
+          <aside className="mt-16 max-w-[44rem] border-y border-rule py-8">
+            <p className="text-xs font-semibold tracking-[0.1em] text-gold">Continue Exploring</p>
+            <h2 className="mt-2 font-display text-2xl font-medium text-ink">Related resources</h2>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-muted">
               <li>
-                <Link href="/case-studies" className="hover:text-gold">
-                  delivery examples and case studies
+                <Link href="/case-studies" className="inline-flex items-center gap-1 text-ink hover:text-gold">
+                  <span>Delivery examples</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-gold">
-                  Services
+                <Link href="/services" className="inline-flex items-center gap-1 text-ink hover:text-gold">
+                  <span>Practices</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
               <li>
-                <Link href="/resources" className="hover:text-gold">
-                  Insights hub
+                <Link href="/#scope-estimator" className="inline-flex items-center gap-1 text-ink hover:text-gold">
+                  <span>Scope calculator</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources" className="inline-flex items-center gap-1 text-ink hover:text-gold">
+                  <span>Insights hub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
             </ul>

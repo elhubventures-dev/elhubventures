@@ -4,21 +4,31 @@ import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <section className="pt-32 pb-24">
+    <section className="editorial-hero pt-36 pb-28">
       <Container className="max-w-xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">404</p>
-        <h1 className="mt-4 font-display text-4xl text-ink">That page is not here.</h1>
-        <p className="mt-4 text-ink-muted">
-          The resource may have moved. Try the homepage, or send a brief if you were looking for delivery help.
+        <p className="font-mono text-xs font-medium tracking-[0.12em] text-gold">404 · Not Found</p>
+        <h1 className="mt-4 font-display text-4xl font-medium text-ink sm:text-5xl">
+          That page is not here.
+        </h1>
+        <span className="mt-6 block h-px w-14 bg-gold" aria-hidden="true" />
+        <p className="mt-6 text-base leading-relaxed text-ink-muted">
+          The page may have moved during our site refresh. Return to the homepage, explore our
+          practices, or send a project brief directly.
         </p>
-        <div className="mt-8 flex gap-3">
-          <Button href="/">Home</Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="/">Back to homepage</Button>
           <Button href="/contact" variant="secondary">
-            Contact
+            Start a project
           </Button>
         </div>
-        <p className="mt-6 text-sm">
-          <Link href="/resources" className="text-ink-muted hover:text-ink">
+        <p className="mt-8 flex flex-wrap gap-5 text-sm text-ink-muted">
+          <Link href="/services" className="transition-colors hover:text-gold">
+            Practices
+          </Link>
+          <Link href="/case-studies" className="transition-colors hover:text-gold">
+            Work
+          </Link>
+          <Link href="/resources" className="transition-colors hover:text-gold">
             Insights library
           </Link>
         </p>

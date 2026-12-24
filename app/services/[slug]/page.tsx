@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { ProcessExplorer } from "@/components/interactive/ProcessExplorer";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,9 +11,9 @@ import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { PageHero } from "@/components/ui/PageHero";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getServiceSeo } from "@/content/serviceSeo";
 import { SERVICES, getService } from "@/content/services";
-import { PROCESS_STEPS } from "@/lib/site";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -49,54 +52,83 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   return (
     <>
       <Breadcrumbs items={crumbs} />
-      <PageHero eyebrow="Service" title={service.title} pullQuote={service.outcome} />
+      <PageHero
+        eyebrow={`Practice · ${service.group.charAt(0).toUpperCase() + service.group.slice(1)}`}
+        title={service.title}
+        pullQuote={service.outcome}
+        meta={service.tags.join(" · ")}
+      />
       {seo ? <AnswerCapsule>{seo.answer}</AnswerCapsule> : null}
 
       <div className="border-b border-rule bg-paper-raised">
         <Container className="py-10 sm:py-12">
-          <Image
-            src={service.image}
-            alt={`${service.title} at EL-HUB VENTURES`}
-            width={1200}
-            height={640}
-            priority
-            className="h-auto w-full object-contain"
-          />
+          <div className="overflow-hidden border border-rule bg-paper">
+            <Image
+              src={service.image}
+              alt={`${service.title} at EL-HUB VENTURES`}
+              width={1200}
+              height={640}
+              priority
+              className="h-auto w-full object-contain"
+            />
+          </div>
         </Container>
       </div>
 
-      <section className="py-16">
+      <section className="py-20">
         <Container>
-          <h2 className="font-display text-3xl text-ink">
-            What does {service.title.toLowerCase()} include?
-          </h2>
-          <p className="mt-4 max-w-3xl text-lg text-ink-muted">{service.summary}</p>
-          {seo ? <p className="mt-6 max-w-3xl text-ink-muted">{seo.longDescription}</p> : null}
+          <SectionHeader
+            eyebrow="Scope & Capabilities"
+            title={`What does ${service.title.toLowerCase()} include?`}
+            description={service.summary}
+          />
+          {seo ? (
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink-muted">
+              {seo.longDescription}
+            </p>
+          ) : null}
+
           <ol className="mt-12 divide-y divide-rule border-y border-rule">
             {service.capabilities.map((capability, index) => (
-              <li key={capability.title} className="grid gap-4 py-8 sm:grid-cols-[4rem_1fr]">
-                <p className="text-xs font-semibold tracking-[0.16em] text-gold">
-                  {String(index + 1).padStart(2, "0")}
+              <li key={capability.title} className="grid gap-4 py-8 sm:grid-cols-[5rem_1fr]">
+                <p className="font-mono text-xs font-medium tabular-nums text-gold">
+                  {String(index + 1).padStart(2, "0")}.
                 </p>
                 <div>
-                  <h3 className="font-display text-2xl text-ink">{capability.title}</h3>
-                  <p className="mt-3 max-w-2xl text-ink-muted">{capability.body}</p>
+                  <h3 className="font-display text-2xl font-medium text-ink">{capability.title}</h3>
+                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+                    {capability.body}
+                  </p>
                 </div>
               </li>
             ))}
           </ol>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-ink-muted">
+            <span>Need to price this practice alongside other disciplines?</span>
+            <Link
+              href="/#scope-estimator"
+              className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-gold"
+            >
+              <span>Open scope calculator</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </Container>
       </section>
 
       {seo?.definitions.length ? (
-        <section id="definitions" className="border-t border-rule py-16">
+        <section id="definitions" className="border-t border-rule bg-paper-raised py-20">
           <Container>
-            <h2 className="font-display text-3xl text-ink">How do we define the core terms?</h2>
-            <dl className="mt-8 divide-y divide-rule border-y border-rule">
+            <SectionHeader
+              eyebrow="Vocabulary"
+              title="How do we define the core terms?"
+            />
+            <dl className="mt-10 divide-y divide-rule border-y border-rule">
               {seo.definitions.map((item) => (
-                <div key={item.term} className="grid gap-3 py-6 sm:grid-cols-[14rem_1fr]">
-                  <dt className="font-display text-xl text-ink">{item.term}</dt>
-                  <dd className="text-ink-muted">{item.meaning}</dd>
+                <div key={item.term} className="grid gap-3 py-6 sm:grid-cols-[15rem_1fr]">
+                  <dt className="font-display text-xl font-medium text-ink">{item.term}</dt>
+                  <dd className="text-base leading-relaxed text-ink-muted">{item.meaning}</dd>
                 </div>
               ))}
             </dl>
@@ -104,28 +136,26 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       ) : null}
 
-      <section className="border-y border-rule py-16">
+      <section className="border-y border-rule py-20">
         <Container>
-          <h2 className="font-display text-3xl text-ink">How does an engagement run?</h2>
-          <ol className="mt-10 divide-y divide-rule border-y border-rule sm:grid sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {PROCESS_STEPS.map((step) => (
-              <li key={step.number} className="py-6 sm:px-6 sm:py-8 sm:first:pl-0 sm:last:pr-0">
-                <p className="text-xs font-semibold tracking-[0.16em] text-gold">{step.number}</p>
-                <h3 className="mt-3 font-display text-xl text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm text-ink-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHeader
+            eyebrow="Delivery Cadence"
+            title="How does an engagement run?"
+          />
+          <div className="mt-10">
+            <ProcessExplorer />
+          </div>
         </Container>
       </section>
 
       {seo?.faqs.length ? (
-        <section id="faq" className="py-16">
+        <section id="faq" className="bg-paper-raised py-20">
           <Container className="max-w-3xl">
-            <h2 className="font-display text-3xl text-ink">
-              FAQs about {service.title.toLowerCase()}
-            </h2>
-            <div className="mt-8">
+            <SectionHeader
+              eyebrow="Questions"
+              title={`FAQs about ${service.title.toLowerCase()}`}
+            />
+            <div className="mt-10">
               <FaqList items={seo.faqs} />
             </div>
           </Container>

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { InsightsDirectory } from "@/components/interactive/InsightsDirectory";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { InsightCard } from "@/components/ui/InsightCard";
 import { PageHero } from "@/components/ui/PageHero";
-import { Reveal } from "@/components/ui/Reveal";
 import { getLivePosts } from "@/lib/posts";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -20,6 +20,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/resources",
 });
 
+const SUB_HUBS = [
+  { href: "/resources/glossary", label: "Engineering glossary" },
+  { href: "/resources/faq", label: "FAQ hub" },
+  { href: "/resources/react-vs-flutter", label: "React vs Flutter for MVPs" },
+  { href: "/resources/statistics", label: "Nigeria digital statistics" },
+  { href: "/resources/agency-vs-freelancer", label: "Agency vs freelancer" },
+] as const;
+
 export default function ResourcesPage() {
   const posts = getLivePosts();
   const crumbs = [
@@ -31,49 +39,42 @@ export default function ResourcesPage() {
     <>
       <Breadcrumbs items={crumbs} />
       <PageHero
-        eyebrow="Insights"
-        title="Resources from live delivery work."
-        pullQuote="Architecture, SEO, cloud, and product notes from engagements across Nigeria, North America, the UK, and Cameroon."
+        eyebrow="Insights &amp; Guides"
+        title="Field notes from live delivery work."
+        pullQuote="Architecture, SEO, cloud, and product guides drawn from engagements across Nigeria, North America, the UK, and Cameroon."
       />
       <AnswerCapsule>
         The EL-HUB VENTURES insights hub publishes technical articles on web architecture, mobile engineering, SEO,
         cloud DevOps, and digital strategy. Calendar-gated posts go live on their publish date. Supporting hubs include
         the glossary, FAQ, React vs Flutter comparison, public ICT statistics, and agency vs freelancer.
       </AnswerCapsule>
-      <section className="border-b border-rule py-8">
-        <Container className="flex flex-wrap gap-4 text-sm">
-          <Link href="/resources/glossary" className="font-semibold text-ink hover:text-gold">
-            Engineering glossary
-          </Link>
-          <Link href="/resources/faq" className="font-semibold text-ink hover:text-gold">
-            FAQ hub
-          </Link>
-          <Link href="/resources/react-vs-flutter" className="font-semibold text-ink hover:text-gold">
-            React vs Flutter for MVPs
-          </Link>
-          <Link href="/resources/statistics" className="font-semibold text-ink hover:text-gold">
-            Nigeria digital statistics
-          </Link>
-          <Link href="/resources/agency-vs-freelancer" className="font-semibold text-ink hover:text-gold">
-            Agency vs freelancer
-          </Link>
+
+      <section className="border-b border-rule bg-paper-raised py-6">
+        <Container className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm">
+          <span className="text-xs font-semibold tracking-[0.08em] text-gold">Reference Guides</span>
+          {SUB_HUBS.map((hub) => (
+            <Link
+              key={hub.href}
+              href={hub.href}
+              className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink transition-colors hover:text-gold"
+            >
+              <span>{hub.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+            </Link>
+          ))}
         </Container>
       </section>
+
       <section className="py-20">
         <Container>
           {posts.length === 0 ? (
             <p className="text-ink-muted">Check back soon for the latest technical insights.</p>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post, index) => (
-                <Reveal key={post.slug} delay={Math.min(index, 8) * 40}>
-                  <InsightCard post={post} />
-                </Reveal>
-              ))}
-            </div>
+            <InsightsDirectory posts={posts} />
           )}
         </Container>
       </section>
+
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>

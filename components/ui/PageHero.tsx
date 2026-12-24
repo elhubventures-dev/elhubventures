@@ -10,41 +10,39 @@ export function PageHero({
 }: {
   eyebrow?: string;
   title: string;
-  /** Manifesto supporting claim — rendered as a gold-ruled pull-quote. */
   pullQuote?: string;
-  /** Optional meta line (e.g. insight publish date). */
   meta?: string;
-  /** Tighter column for long-form articles. */
   narrow?: boolean;
-  /** Clear the fixed site header when this hero is the first content (no breadcrumbs). */
   clearHeader?: boolean;
 }) {
   return (
     <section
-      className={`mesh-hero border-b border-rule pb-20 sm:pb-24 ${
+      className={`editorial-hero border-b border-rule pb-16 sm:pb-20 ${
         clearHeader ? "pt-28 sm:pt-36" : "pt-12 sm:pt-16"
       }`}
     >
-      <Container className={narrow ? "max-w-3xl" : "max-w-4xl"}>
+      <Container className={narrow ? "max-w-3xl" : "max-w-5xl"}>
         {eyebrow ? (
-          <p className="hero-enter mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+          <p className="hero-enter mb-4 text-xs font-semibold tracking-[0.12em] text-gold">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="hero-enter hero-enter-d1 font-display text-4xl leading-[1.12] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="hero-enter hero-enter-d1 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-medium leading-[1.1] tracking-[-0.015em] text-ink">
           {title}
         </h1>
         <span
-          className="hero-enter hero-enter-d1 mt-8 block h-px w-16 bg-gold"
+          className="hero-rule mt-7 block h-px w-16 bg-gold"
           aria-hidden="true"
         />
         {pullQuote ? (
-          <blockquote className="hero-enter hero-enter-d2 mt-8 max-w-2xl border-l-2 border-gold pl-6">
-            <p className="font-display text-xl leading-relaxed text-ink sm:text-2xl">{pullQuote}</p>
-          </blockquote>
+          <p className="hero-enter hero-enter-d2 mt-7 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+            {pullQuote}
+          </p>
         ) : null}
         {meta ? (
-          <p className="hero-enter hero-enter-d3 mt-8 text-sm tracking-wide text-ink-muted">{meta}</p>
+          <p className="hero-enter hero-enter-d3 mt-6 font-mono text-xs tabular-nums text-ink-muted">
+            {meta}
+          </p>
         ) : null}
       </Container>
     </section>

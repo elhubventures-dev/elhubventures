@@ -24,11 +24,35 @@ export const SOCIAL_LINKS = [
   { label: "TikTok", href: "https://www.tiktok.com/@elhubventures" },
 ] as const;
 
-export const HUBS = [
+export type HubItem = {
+  code: "NG" | "CA" | "UK" | "CM";
+  name: string;
+  city: string;
+  location: string;
+  timezone: string;
+  tzLabel: string;
+  focus: string;
+  officeHours: string;
+  openHour: number;
+  closeHour: number;
+  email: string;
+  phone?: string;
+  phoneHref?: string;
+  whatsapp?: string;
+};
+
+export const HUBS: readonly HubItem[] = [
   {
     code: "NG",
     name: "Nigeria (HQ)",
+    city: "Abuja",
     location: "12 Garba A Idris St, Kado, Abuja 900108, Nigeria",
+    timezone: "Africa/Lagos",
+    tzLabel: "WAT (UTC+1)",
+    focus: "Product engineering headquarters, UI/UX studio, and technical SEO delivery.",
+    officeHours: "Mon–Fri · 09:00–18:00 WAT",
+    openHour: 9,
+    closeHour: 18,
     phone: "+234 913 937 0513",
     phoneHref: "tel:+2349139370513",
     email: "ng@elhubventures.com",
@@ -37,19 +61,40 @@ export const HUBS = [
   {
     code: "CA",
     name: "Canada",
+    city: "Ontario",
     location: "Ontario L9T 7P7, Canada",
+    timezone: "America/Toronto",
+    tzLabel: "EST / EDT",
+    focus: "North American client partnerships, fintech discovery, and commercial advisory.",
+    officeHours: "Mon–Fri · 09:00–17:30 ET",
+    openHour: 9,
+    closeHour: 18,
     email: "cad@elhubventures.com",
   },
   {
     code: "UK",
     name: "United Kingdom",
+    city: "Birmingham",
     location: "Birmingham B20 2BT, UK",
+    timezone: "Europe/London",
+    tzLabel: "GMT / BST",
+    focus: "Cloud & DevOps governance, enterprise architecture, and EMEA engagements.",
+    officeHours: "Mon–Fri · 09:00–17:30 UK",
+    openHour: 9,
+    closeHour: 18,
     email: "uk@elhubventures.com",
   },
   {
     code: "CM",
     name: "Cameroon",
+    city: "Limbe",
     location: "Limbe, Cameroon",
+    timezone: "Africa/Douala",
+    tzLabel: "WAT (UTC+1)",
+    focus: "Regional digital transformation, mobile QA, and bilingual Francophone support.",
+    officeHours: "Mon–Fri · 08:30–17:30 WAT",
+    openHour: 8,
+    closeHour: 18,
     phone: "+237 6 96 54 18 45",
     phoneHref: "tel:+237696541845",
     email: "cmr@elhubventures.com",
@@ -64,44 +109,93 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
 ] as const;
 
-export const PROCESS_STEPS = [
+export type ProcessStep = {
+  number: string;
+  title: string;
+  duration: string;
+  body: string;
+  deliverables: readonly string[];
+  cadence: string;
+  exitCriteria: string;
+};
+
+export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: "01",
     title: "Discover",
+    duration: "Weeks 1–2",
     body: "Deep-dive into your goals, audience, and competitive landscape. We map every requirement before writing a single line of code.",
+    deliverables: [
+      "Technical architecture & stack blueprint",
+      "Prioritized MVP or release backlog",
+      "SEO / information architecture map",
+      "Fixed milestone schedule & risk register",
+    ],
+    cadence: "Stakeholder workshops + architecture review call",
+    exitCriteria: "Signed scope specification and clickable user-flow map.",
   },
   {
     number: "02",
     title: "Design",
-    body: "Wireframes, prototypes, and pixel-perfect mockups. You see and approve the experience before development begins.",
+    duration: "Weeks 2–4",
+    body: "Wireframes, interactive prototypes, and high-craft design systems. You inspect and approve every workflow before engineering starts.",
+    deliverables: [
+      "Interactive Figma prototype for core journeys",
+      "Reusable component tokens & accessibility audit",
+      "Responsive breakpoints for desktop and mobile",
+      "Copy hierarchy and conversion path review",
+    ],
+    cadence: "Twice-weekly async walkthroughs + live sign-off session",
+    exitCriteria: "Approved design system and zero-ambiguity engineering handoff.",
   },
   {
     number: "03",
     title: "Develop",
-    body: "Agile sprints with weekly demos. Clean, tested, production-grade code built on modern architecture patterns.",
+    duration: "Weeks 4–10",
+    body: "Agile sprints with weekly live demos. Clean, tested, production-grade code built on modern, maintainable architecture patterns.",
+    deliverables: [
+      "Staging deployments updated every sprint",
+      "Automated test coverage & TypeScript contracts",
+      "Core Web Vitals & technical SEO checks",
+      "Security, auth, and payment integration hardening",
+    ],
+    cadence: "Weekly live sprint demo + daily async progress digest",
+    exitCriteria: "Feature-complete staging release passing UAT and Lighthouse 90+.",
   },
   {
     number: "04",
     title: "Deploy & Scale",
-    body: "Launch day and beyond — CI/CD pipelines, monitoring dashboards, and ongoing optimization to ensure peak performance.",
+    duration: "Launch & Ongoing",
+    body: "Launch day and beyond — CI/CD pipelines, observability dashboards, documentation handover, and compounding growth optimization.",
+    deliverables: [
+      "Zero-downtime production release & rollback plan",
+      "Full Git repository, infra-as-code, and runbooks",
+      "GA4, Search Console, and uptime instrumentation",
+      "Post-launch SLA warranty and optional growth retainer",
+    ],
+    cadence: "Launch war-room + monthly executive reporting",
+    exitCriteria: "100% client-owned production system with verified monitoring.",
   },
 ] as const;
 
 export const ENGAGEMENT_MODELS = [
   {
     title: "Project-based",
-    body: "Best for clearly scoped products and deadlines.",
+    body: "Best for clearly scoped products, launches, and fixed commercial deadlines.",
     price: "From $8,000",
+    cadence: "Fixed milestones · 6–14 weeks",
   },
   {
     title: "Dedicated team",
-    body: "Best for scaling roadmap execution with speed.",
+    body: "Best for scaling continuous roadmap execution with senior engineering velocity.",
     price: "From $5,500 / month",
+    cadence: "Embedded squad · Weekly demos",
   },
   {
     title: "Growth + SEO retainer",
-    body: "Best for continuous optimization and inbound growth.",
+    body: "Best for compounding technical SEO, Core Web Vitals, and conversion optimization.",
     price: "From $1,500 / month",
+    cadence: "Monthly sprint · Executive KPI report",
   },
 ] as const;
 
@@ -129,7 +223,7 @@ export const FAQS = [
   {
     question: "How do I start a project?",
     answer:
-      "Use the contact form to share scope, timeline, and goals — or book a strategy call. We respond with a tailored proposal and next steps.",
+      "Use the interactive scope calculator or contact form to share scope, timeline, and goals — or book a strategy call. We respond with a tailored proposal within 48 hours.",
   },
 ] as const;
 
@@ -142,27 +236,27 @@ export const PROOF_STATS = [
 
 export const WHY_STATS = [
   { value: "99%", label: "Client satisfaction" },
-  { value: "24/7", label: "Support available" },
-  { value: "3x", label: "Faster delivery" },
+  { value: "1 hr", label: "Critical SLA response" },
+  { value: "90+", label: "Lighthouse baseline" },
   { value: "100%", label: "Code ownership" },
 ] as const;
 
 export const WHY_POINTS = [
   {
     title: "Agile & Transparent",
-    body: "Weekly demos, real-time dashboards, zero surprises.",
+    body: "Weekly staging demos, async daily notes, and clear milestone ownership with zero surprises.",
   },
   {
     title: "Performance Obsessed",
-    body: "Lighthouse 90+ scores. Sub-second load times. Always.",
+    body: "Lighthouse 90+ scores, clean Core Web Vitals, and sub-second page transitions built in from sprint one.",
   },
   {
-    title: "Future-Proof Stack",
-    body: "Modern frameworks, clean architecture, easy to maintain and scale.",
+    title: "Future-Proof Architecture",
+    body: "Type-safe codebases, documented repositories, and infrastructure your internal team can run without lock-in.",
   },
   {
-    title: "Post-Launch Support",
-    body: "Ongoing maintenance, monitoring, and iterative improvement.",
+    title: "Post-Launch Governance",
+    body: "Structured SLAs, proactive uptime monitoring, and iterative technical SEO optimization after launch.",
   },
 ] as const;
 
@@ -182,74 +276,85 @@ export const TRUST_QUOTES = [
 
 export const SEO_PILLARS = [
   {
+    number: "01",
     title: "Technical Audit",
     body: "Complete crawl analysis covering indexing, site speed, Core Web Vitals, mobile usability, URL structure, and schema opportunities.",
     badge: "Foundation",
   },
   {
-    title: "Keyword Map",
-    body: "Intent-driven keyword mapping for core pages, supporting pages, and content clusters designed to capture high-value searches.",
+    number: "02",
+    title: "Keyword & Entity Map",
+    body: "Intent-driven keyword and topic cluster mapping for core commercial pages and generative search citations.",
     badge: "Strategy",
   },
   {
-    title: "On-Page Fixes",
-    body: "Hands-on implementation of optimized metadata, heading hierarchy, internal linking, image SEO, and content alignment updates.",
+    number: "03",
+    title: "On-Page Implementation",
+    body: "Hands-on engineering of structured metadata, heading hierarchy, internal linking, and answer-ready page templates.",
     badge: "Execution",
   },
   {
-    title: "Monthly Reporting",
-    body: "Clear monthly performance reports with rankings, traffic trends, lead impact, wins, and next-priority action items.",
+    number: "04",
+    title: "Monthly Pipeline Reporting",
+    body: "Executive monthly reports tying rankings, organic traffic, and qualified inquiries to next-month priorities.",
     badge: "Optimization",
   },
 ] as const;
 
 export const PORTFOLIO = [
   {
+    slug: "fintrack-pro",
     title: "FinTrack Pro",
-    tag: "Web App",
-    body: "Real-time financial analytics dashboard with AI-powered insights and automated reporting.",
-    stack: ["React", "Node.js", "PostgreSQL"],
-    image: "/assets/images/portfolio/fintrack-pro.svg",
-    alt: "Sample dashboard design for FinTrack Pro financial analytics platform",
+    tag: "Web & SaaS",
+    body: "Real-time financial analytics platform with sub-second dashboards and automated executive reporting.",
+    stack: ["Next.js", "Node.js", "PostgreSQL", "AWS"],
+    image: "/assets/images/rebrand/showcase-fintrack.jpg",
+    alt: "Editorial studio showcase for FinTrack Pro financial analytics platform",
   },
   {
+    slug: "healthpulse",
     title: "HealthPulse",
-    tag: "Mobile App",
-    body: "Cross-platform health & wellness app with real-time vitals tracking and telemedicine integration.",
-    stack: ["Flutter", "Firebase", "ML Kit"],
-    image: "/assets/images/portfolio/healthpulse.svg",
-    alt: "Sample mobile app design for HealthPulse wellness and telemedicine product",
+    tag: "Mobile",
+    body: "Cross-platform health & telemedicine product paired with a structured organic acquisition engine.",
+    stack: ["Flutter", "Firebase", "Technical SEO"],
+    image: "/assets/images/rebrand/showcase-health.jpg",
+    alt: "Editorial studio showcase for HealthPulse mobile wellness and telemedicine product",
   },
   {
+    slug: "marketedge",
     title: "MarketEdge",
-    tag: "E-Commerce",
-    body: "High-performance marketplace with multi-vendor support, real-time inventory, and payment processing.",
-    stack: ["Next.js", "Stripe", "MongoDB"],
-    image: "/assets/images/portfolio/marketedge.svg",
-    alt: "Sample ecommerce marketplace design for MarketEdge multi-vendor platform",
+    tag: "Commerce",
+    body: "High-throughput multi-vendor marketplace engineered for promotional traffic spikes and instant inventory sync.",
+    stack: ["React", "GraphQL", "Stripe", "Kubernetes"],
+    image: "/assets/images/rebrand/showcase-commerce.jpg",
+    alt: "Editorial architectural showcase for MarketEdge multi-vendor commerce platform",
   },
   {
+    slug: "teamsync",
     title: "TeamSync",
-    tag: "SaaS Platform",
-    body: "Enterprise collaboration platform with real-time project management and automated workflows.",
-    stack: ["Vue.js", "GraphQL", "AWS"],
+    tag: "Web & SaaS",
+    body: "Enterprise collaboration workspace with automated approval workflows and role-based governance.",
+    stack: ["TypeScript", "GraphQL", "PostgreSQL", "AWS"],
     image: "/assets/images/portfolio/teamsync.svg",
-    alt: "Sample SaaS interface design for TeamSync project management platform",
+    alt: "Interface overview for TeamSync enterprise collaboration platform",
   },
 ] as const;
 
 export const HOME_CASE_STUDIES = [
   {
+    slug: "fintrack-pro",
     title: "FinTrack Pro Rebuild",
     body: "Re-architected analytics platform for speed and reliability across 120k+ monthly sessions.",
     metrics: ["+68% conversion rate", "1.3s page load", "99.95% uptime"],
   },
   {
+    slug: "marketedge",
     title: "MarketEdge Scale Project",
     body: "Optimized checkout, search, and inventory sync for multi-vendor growth.",
     metrics: ["+42% checkout completion", "10x traffic readiness", "−35% infrastructure cost"],
   },
   {
+    slug: "healthpulse",
     title: "HealthPulse Acquisition Engine",
     body: "Combined product improvements with technical SEO and content structure refresh.",
     metrics: ["+214% organic traffic", "+51% booked consultations", "Top 3 for 19 keywords"],

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { HubCard } from "@/components/ui/HubCard";
 import { PageHero } from "@/components/ui/PageHero";
-import { Reveal } from "@/components/ui/Reveal";
-import { HUBS, SITE_EMAIL } from "@/lib/site";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -30,38 +31,63 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Tell us what you need to ship."
-        pullQuote="Share scope, timeline, and constraints. We reply with a roadmap and a proposal — usually within 48 hours."
+        pullQuote="Share your scope, timeline, and commercial constraints. We respond with an architecture roadmap and written proposal within 48 hours."
       />
       <AnswerCapsule>
         Contact EL-HUB VENTURES at 12 Garba A Idris St, Kado, Abuja 900108, or from Ontario, Birmingham, or Limbe. Email
         contact@elhubventures.com or send a project brief. Phone and WhatsApp are listed per hub. We typically return a
         scoped proposal within two business days.
       </AnswerCapsule>
+
       <section className="py-20">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <h2 className="font-display text-3xl text-ink">Offices</h2>
-            <p className="mt-3 text-ink-muted">
-              General inquiries:{" "}
-              <a href={`mailto:${SITE_EMAIL}`} className="text-ink hover:text-gold">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="Direct Inquiries"
+              title="Start the conversation."
+              description="Prefer email before completing a brief? Write directly to our central desk or select a regional office below."
+            />
+            <div className="mt-8 border-y border-rule py-6 text-sm">
+              <p className="text-xs font-semibold tracking-[0.08em] text-gold">Central Desk</p>
+              <a
+                href={`mailto:${SITE_EMAIL}`}
+                className="mt-2 inline-block font-display text-2xl text-ink transition-colors hover:text-gold"
+              >
                 {SITE_EMAIL}
               </a>
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {HUBS.map((hub, index) => (
-                <Reveal key={hub.code} delay={index * 50}>
-                  <HubCard hub={hub} />
-                </Reveal>
-              ))}
+              <p className="mt-3 text-ink-muted">
+                Typical response time: under 1 business day for discovery questions; 48 hours for
+                full proposals.
+              </p>
             </div>
           </div>
-          <div>
-            <h2 className="font-display text-3xl text-ink">Project brief</h2>
-            <p className="mt-3 mb-6 text-ink-muted">Required fields help us scope a useful first reply.</p>
-            <ContactForm />
+
+          <div className="lg:col-span-7">
+            <Suspense
+              fallback={
+                <div className="border border-rule bg-paper-raised p-8 text-sm text-ink-muted">
+                  Loading project brief form...
+                </div>
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
         </Container>
       </section>
+
+      <section className="border-t border-rule bg-paper-raised py-20">
+        <Container>
+          <SectionHeader
+            eyebrow="Regional Hubs"
+            title="Live office hours across four markets."
+          />
+          <div className="mt-10">
+            <GlobalHubsExplorer />
+          </div>
+        </Container>
+      </section>
+
       <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
       <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />

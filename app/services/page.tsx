@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
+import { ServicesDirectory } from "@/components/interactive/ServicesDirectory";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
-import { Reveal } from "@/components/ui/Reveal";
-import { ServiceCard } from "@/components/ui/ServiceCard";
-import { SERVICE_GROUPS, SERVICES } from "@/content/services";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,40 +29,44 @@ export default function ServicesIndexPage() {
     <>
       <Breadcrumbs items={crumbs} />
       <PageHero
-        eyebrow="Services"
+        eyebrow="Practices"
         title="Product, experience, growth, and platform."
-        pullQuote="End-to-end delivery from discovery through launch and retainers. Pick a practice, or start with a brief."
+        pullQuote="End-to-end delivery from technical discovery through launch and retainers. Filter by practice below, or configure an estimate."
       />
       <AnswerCapsule>
         EL-HUB VENTURES services cover product (web, mobile, commerce, AI), experience (UI/UX), growth (SEO and
         strategy), and platform (cloud and DevOps). Each practice ships with a documented handover and optional retainer.
       </AnswerCapsule>
+
       <section className="py-20">
-        <Container className="space-y-16">
-          {SERVICE_GROUPS.map((group) => {
-            const items = SERVICES.filter((service) => service.group === group.id);
-            return (
-              <div key={group.id}>
-                <h2 className="font-display text-3xl text-ink">{group.label}</h2>
-                <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((service, index) => (
-                    <Reveal key={service.slug} delay={index * 50}>
-                      <ServiceCard service={service} />
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-          <p className="text-sm text-ink-muted">
-            Looking for a specific outcome?{" "}
-            <Link href="/contact" className="font-semibold text-ink hover:text-gold">
-              Send a brief
+        <Container>
+          <ServicesDirectory />
+          <p className="mt-12 border-t border-rule pt-6 text-sm text-ink-muted">
+            Looking for a custom multi-practice engagement?{" "}
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1 font-semibold text-ink hover:text-gold"
+            >
+              <span>Send a brief directly</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            .
           </p>
         </Container>
       </section>
+
+      <section className="border-t border-rule bg-paper-raised py-20">
+        <Container>
+          <SectionHeader
+            eyebrow="Scope Calculator"
+            title="Combine practices into a live estimate."
+            description="Select one or more disciplines to see an indicative budget range and sprint timeline."
+          />
+          <div className="mt-10">
+            <ScopeEstimator />
+          </div>
+        </Container>
+      </section>
+
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>

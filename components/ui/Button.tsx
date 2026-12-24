@@ -12,12 +12,13 @@ type ButtonProps = {
 };
 
 const variants = {
-  primary: "bg-gold text-[#fffcf7] hover:bg-[#fffcf7] hover:text-[#12151c]",
+  primary:
+    "bg-gold text-[#fffcf7] dark:text-[#12151c] hover:bg-gold-hover border border-transparent",
   secondary:
-    "border border-ink text-ink hover:bg-ink hover:text-paper",
+    "border border-rule-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
   inverse:
-    "border border-[#fffcf7] text-[#fffcf7] hover:bg-[#fffcf7] hover:text-[#12151c]",
-  ghost: "text-ink hover:text-gold",
+    "border border-[#f6f3ec]/45 bg-transparent text-[#f6f3ec] hover:border-[#f6f3ec] hover:bg-[#f6f3ec] hover:text-[#12151c]",
+  ghost: "text-ink hover:text-gold border border-transparent px-0",
 };
 
 export function Button({
@@ -30,8 +31,7 @@ export function Button({
   disabled,
   external,
 }: ButtonProps) {
-  const glow = variant === "primary" ? "hover:shadow-[0_8px_24px_color-mix(in_srgb,var(--gold)_35%,transparent)]" : "";
-  const classes = `inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide transition-[transform,color,background-color,box-shadow] duration-150 hover:-translate-y-px active:scale-[0.98] disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100 ${glow} ${variants[variant]} ${className}`;
+  const classes = `inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-5 py-2.5 text-sm font-semibold tracking-[0.01em] transition-[transform,color,background-color,border-color] duration-150 hover:-translate-y-px active:scale-[0.99] disabled:pointer-events-none disabled:opacity-55 ${variants[variant]} ${className}`;
 
   if (href) {
     if (external) {
