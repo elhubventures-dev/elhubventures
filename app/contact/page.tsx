@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { CalendlyInlineEmbed } from "@/components/interactive/CalendlyInlineEmbed";
 import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -31,12 +32,12 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Tell us what you need to ship."
-        pullQuote="Share your scope, timeline, and commercial constraints. We respond with an architecture roadmap and written proposal within 48 hours."
+        pullQuote="Share your scope, timeline, and commercial constraints — or reserve a 30-minute discovery call directly on our live calendar below."
       />
       <AnswerCapsule>
         Contact EL-HUB VENTURES at 12 Garba A Idris St, Kado, Abuja 900108, or from Ontario, Birmingham, or Limbe. Email
-        contact@elhubventures.com or send a project brief. Phone and WhatsApp are listed per hub. We typically return a
-        scoped proposal within two business days.
+        contact@elhubventures.com, send a project brief, or schedule a discovery call via our inline Calendly calendar.
+        We typically return a scoped proposal within two business days.
       </AnswerCapsule>
 
       <section className="py-20">
@@ -45,7 +46,7 @@ export default function ContactPage() {
             <SectionHeader
               eyebrow="Direct Inquiries"
               title="Start the conversation."
-              description="Prefer email before completing a brief? Write directly to our central desk or select a regional office below."
+              description="Send a structured brief for a written 48-hour proposal, or skip straight to our live discovery calendar."
             />
             <div className="mt-8 border-y border-rule py-6 text-sm">
               <p className="text-xs font-semibold tracking-[0.08em] text-gold">Central Desk</p>
@@ -58,6 +59,14 @@ export default function ContactPage() {
               <p className="mt-3 text-ink-muted">
                 Typical response time: under 1 business day for discovery questions; 48 hours for
                 full proposals.
+              </p>
+              <p className="mt-4">
+                <a
+                  href="#book-discovery-call"
+                  className="font-semibold text-gold transition-colors hover:underline underline-offset-4"
+                >
+                  Jump to live discovery calendar ↓
+                </a>
               </p>
             </div>
           </div>
@@ -76,7 +85,21 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="border-t border-rule bg-paper-raised py-20">
+      {/* Interactive Inline Calendly Discovery Call Scheduler */}
+      <section id="book-discovery-call" className="border-t border-rule bg-paper-raised py-20">
+        <Container>
+          <SectionHeader
+            eyebrow="Live Scheduler"
+            title="Book a 30-minute discovery call."
+            description="Pick a slot that suits your timezone to discuss architecture, milestones, and engagement options directly with our delivery leads."
+          />
+          <div className="mt-10">
+            <CalendlyInlineEmbed height={680} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule py-20">
         <Container>
           <SectionHeader
             eyebrow="Regional Hubs"

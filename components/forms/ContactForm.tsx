@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Calendar, CheckCircle2, X } from "lucide-react";
+import { CalendlyInlineEmbed } from "@/components/interactive/CalendlyInlineEmbed";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { trackEvent } from "@/lib/analytics";
@@ -35,6 +36,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [prefilledNotice, setPrefilledNotice] = useState(false);
+  const [submittedLead, setSubmittedLead] = useState<{ name: string; email: string } | null>(null);
 
   const {
     register,
@@ -100,22 +102,30 @@ export function ContactForm() {
       if (window.dataLayer) {
         window.dataLayer.push({ event: "lead_form_submit", service: values.service });
       }
+      setSubmittedLead({ name: values.name, email: values.email });
       reset();
       setPrefilledNotice(false);
       setStatus("success");
-      setStatusMessage("Thank you for reaching out. Our team will respond with a scoped proposal within 48 hours.");
+      setStatusMessage(
+        "Your project brief is in our queue and we will return a scoped proposal within 48 hours. Want to move faster? Book a 30-minute discovery call directly below."
+      );
     } catch {
       setStatus("error");
-      setStatusMessage("Network error while sending your brief. Please retry or email contact@elhubventures.com.");
+      setStatusMessage(
+        "Network error while sending your brief. Please retry or email contact@elhubventures.com."
+      );
     }
   };
 
-  const openCalendly = () => {
-    if (window.Calendly?.initPopupWidget) {
-      window.Calendly.initPopupWidget({ url: CALENDLY_URL });
+  const scrollToScheduler = () => {
+    const target = document.getElementById("book-discovery-call");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    window.open(CALENDLY_URL, "_blank", "noopener,noreferrer");
+    if (window.Calendly?.initPopupWidget) {
+      window.Calendly.initPopupWidget({ url: CALENDLY_URL });
+    }
   };
 
   return (
@@ -269,21 +279,41 @@ export function ContactForm() {
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Sending brief..." : "Send project brief"}
           </Button>
-          <Button type="button" variant="secondary" onClick={openCalendly}>
+          <Button type="button" variant="secondary" onClick={scrollToScheduler}>
             <Calendar className="h-4 w-4" aria-hidden="true" />
-            <span>Book strategy call</span>
+            <span>Book discovery call</span>
           </Button>
         </div>
       </form>
 
       <Dialog
         open={status !== "idle"}
-        title={status === "success" ? "Brief received" : "Submission failed"}
+        title={status === "success" ? "Brief received — schedule your call" : "Submission failed"}
+        maxWidthClass={status === "success" ? "max-w-3xl" : "max-w-lg"}
         onClose={() => setStatus("idle")}
       >
-        <p className="text-sm leading-relaxed text-ink-muted">{statusMessage}</p>
-        <div className="mt-6">
-          <Button onClick={() => setStatus("idle")}>Close</Button>
+        <div className="space-y-5">
+          <div className="flex items-start gap-3">
+            {status === "success" ? (
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+            ) : null}
+            <p className="text-sm leading-relaxed text-ink-muted">{statusMessage}</p>
+          </div>
+
+          {status === "success" ? (
+            <CalendlyInlineEmbed
+              prefillName={submittedLead?.name}
+              prefillEmail={submittedLead?.email}
+              height={540}
+              compactHeader
+            />
+          ) : null}
+
+          <div className="flex items-center justify-end gap-3 border-t border-rule pt-4">
+            <Button variant="secondary" onClick={() => setStatus("idle")}>
+              {status === "success" ? "Done" : "Close"}
+            </Button>
+          </div>
         </div>
       </Dialog>
     </>

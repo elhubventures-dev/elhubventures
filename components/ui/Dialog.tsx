@@ -7,11 +7,13 @@ export function Dialog({
   open,
   title,
   onClose,
+  maxWidthClass = "max-w-lg",
   children,
 }: {
   open: boolean;
   title: string;
   onClose: () => void;
+  maxWidthClass?: string;
   children: React.ReactNode;
 }) {
   useEffect(() => {
@@ -38,7 +40,9 @@ export function Dialog({
         aria-label="Close dialog"
         onClick={onClose}
       />
-      <div className="panel-fade relative max-h-[90vh] w-full max-w-lg overflow-auto border border-rule bg-paper-raised p-6 shadow-[0_24px_60px_rgba(18,21,28,0.28)] sm:p-7">
+      <div
+        className={`panel-fade relative max-h-[92vh] w-full ${maxWidthClass} overflow-auto border border-rule bg-paper-raised p-6 shadow-[0_24px_60px_rgba(18,21,28,0.28)] sm:p-7`}
+      >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-rule pb-4">
           <h2 className="font-display text-2xl font-medium text-ink">{title}</h2>
           <button
