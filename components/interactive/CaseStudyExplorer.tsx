@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Layers, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import {
@@ -20,10 +20,168 @@ export function CaseStudyExplorer({
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
   const [comparisonMode, setComparisonMode] = useState<"after" | "before">("after");
 
+  const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
+  const prevRectsRef = useRef<Map<string, DOMRect>>(new Map());
+  const hasInteractedRef = useRef(false);
+
+  const tabContainerRef = useRef<HTMLDivElement>(null);
+  const tabNodesRef = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
   const filteredStudies = useMemo(() => {
     if (activeCategory === "All") return CASE_STUDIES;
     return CASE_STUDIES.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
+
+  const setCardRef = useCallback((slug: string) => {
+    return (node: HTMLElement | null) => {
+      if (node) {
+        cardNodesRef.current.set(slug, node);
+      } else {
+        cardNodesRef.current.delete(slug);
+      }
+    };
+  }, []);
+
+  const setTabRef = useCallback((category: string) => {
+    return (node: HTMLButtonElement | null) => {
+      if (node) {
+        tabNodesRef.current.set(category, node);
+      } else {
+        tabNodesRef.current.delete(category);
+      }
+    };
+  }, []);
+
+  // Measure and animate the sliding active category indicator
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const container = tabContainerRef.current;
+      const activeButton = tabNodesRef.current.get(activeCategory);
+      if (!container || !activeButton) return;
+      const containerRect = container.getBoundingClientRect();
+      const buttonRect = activeButton.getBoundingClientRect();
+      setIndicator({
+        left: buttonRect.left - containerRect.left,
+        width: buttonRect.width,
+        ready: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activeCategory]);
+
+  // Capture First rects before updating category state
+  const handleCategoryChange = (nextCategory: "All" | CaseStudyCategory) => {
+    if (nextCategory === activeCategory) return;
+
+    const rects = new Map<string, DOMRect>();
+    cardNodesRef.current.forEach((node, slug) => {
+      rects.set(slug, node.getBoundingClientRect());
+    });
+    prevRectsRef.current = rects;
+    hasInteractedRef.current = true;
+    setActiveCategory(nextCategory);
+  };
+
+  // Run FLIP repositioning for persisted cards + staggered entrance for newly appearing cards
+  useLayoutEffect(() => {
+    if (!hasInteractedRef.current) return;
+    if (typeof window === "undefined") return;
+
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      prevRectsRef.current.clear();
+      return;
+    }
+
+    const prevRects = prevRectsRef.current;
+    const cleanups: (() => void)[] = [];
+    let enteringIndex = 0;
+
+    filteredStudies.forEach((study) => {
+      const node = cardNodesRef.current.get(study.slug);
+      if (!node) return;
+
+      const prevRect = prevRects.get(study.slug);
+
+      if (prevRect) {
+        // FLIP: card persisted across filter change — glide smoothly from old position to new
+        const nextRect = node.getBoundingClientRect();
+        const dx = prevRect.left - nextRect.left;
+        const dy = prevRect.top - nextRect.top;
+
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+          node.style.transition = "none";
+          node.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          node.style.willChange = "transform";
+
+          let timerId = 0;
+          const cleanup = () => {
+            node.style.transition = "";
+            node.style.transform = "";
+            node.style.willChange = "";
+            window.clearTimeout(timerId);
+          };
+
+          const rafId = window.requestAnimationFrame(() => {
+            node.getBoundingClientRect();
+            node.style.transition = "transform 360ms cubic-bezier(0.16, 1, 0.3, 1)";
+            node.style.transform = "translate3d(0, 0, 0)";
+            timerId = window.setTimeout(cleanup, 400);
+          });
+
+          cleanups.push(() => {
+            window.cancelAnimationFrame(rafId);
+            cleanup();
+          });
+        }
+      } else {
+        // Staggered entrance for cards entering the filtered view
+        const delayMs = enteringIndex * 55;
+        enteringIndex += 1;
+
+        node.style.transition = "none";
+        node.style.opacity = "0";
+        node.style.transform = "translate3d(0, 14px, 0) scale(0.985)";
+        node.style.willChange = "transform, opacity";
+
+        let timerId = 0;
+        const cleanup = () => {
+          node.style.transition = "";
+          node.style.opacity = "";
+          node.style.transform = "";
+          node.style.willChange = "";
+          window.clearTimeout(timerId);
+        };
+
+        const rafId = window.requestAnimationFrame(() => {
+          node.getBoundingClientRect();
+          node.style.transition = `transform 320ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, opacity 280ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+          node.style.opacity = "1";
+          node.style.transform = "translate3d(0, 0, 0) scale(1)";
+          timerId = window.setTimeout(cleanup, 380 + delayMs);
+        });
+
+        cleanups.push(() => {
+          window.cancelAnimationFrame(rafId);
+          cleanup();
+        });
+      }
+    });
+
+    prevRectsRef.current = new Map();
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
+  }, [activeCategory, filteredStudies]);
 
   useEffect(() => {
     if (!selectedStudy) return;
@@ -45,25 +203,38 @@ export function CaseStudyExplorer({
 
   return (
     <>
-      {/* Interactive Filter Tabs */}
+      {/* Interactive Filter Tabs with Sliding Active Indicator */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5">
         <div
-          className="flex flex-wrap items-center gap-1 bg-paper-subtle p-1"
+          ref={tabContainerRef}
+          className="relative flex flex-wrap items-center gap-1 bg-paper-subtle p-1"
           role="tablist"
           aria-label="Filter delivery examples by discipline"
         >
+          {indicator.ready ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 hidden bg-ink transition-[transform,width] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] sm:block"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+              }}
+            />
+          ) : null}
+
           {CASE_STUDY_CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
               <button
                 key={category}
+                ref={setTabRef(category)}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={`whitespace-nowrap px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
+                onClick={() => handleCategoryChange(category)}
+                className={`relative z-10 whitespace-nowrap px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                   active
-                    ? "bg-ink text-paper"
+                    ? "bg-ink text-paper sm:bg-transparent"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -78,11 +249,12 @@ export function CaseStudyExplorer({
         </p>
       </div>
 
-      {/* Filtered Showcase Grid */}
+      {/* Filtered Showcase Grid with FLIP + Stagger Transitions */}
       <div className={`mt-8 grid gap-6 ${compact ? "md:grid-cols-2" : "lg:grid-cols-2"}`}>
         {filteredStudies.map((study, index) => (
           <article
             key={study.slug}
+            ref={setCardRef(study.slug)}
             className="card-surface group flex flex-col overflow-hidden"
           >
             <button
