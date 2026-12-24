@@ -491,6 +491,45 @@ h3,
   animation: monogram-retrace 460ms var(--ease-out) forwards;
 }
 
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @keyframes monogram-draw {
   from {
     stroke-dashoffset: 1;
@@ -534,9 +573,21 @@ h3,
   .faq-answer,
   .panel-fade,
   .monogram-stroke,
-  .monogram-retrace-once {
+  .monogram-retrace-once,
+  .marquee-track {
     animation: none !important;
     stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+
+  .marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none;
   }
 
   .img-zoom:hover img,
