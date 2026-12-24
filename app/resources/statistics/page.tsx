@@ -145,7 +145,11 @@ export default function StatisticsPage() {
         <Container className="max-w-3xl">
           <h2 className="font-display text-3xl text-ink">FAQs about using statistics in pitches</h2>
           <div className="mt-8">
-            <FaqList items={FAQS} />
+            <FaqList
+              items={FAQS}
+              searchable
+              searchPlaceholder="Filter questions about ITU, World Bank, and NBS data..."
+            />
           </div>
         </Container>
       </section>

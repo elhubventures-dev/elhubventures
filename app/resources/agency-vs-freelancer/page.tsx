@@ -118,7 +118,11 @@ export default function AgencyVsFreelancerPage() {
         <Container className="max-w-3xl">
           <h2 className="font-display text-3xl text-ink">FAQs about mixing both models</h2>
           <div className="mt-8">
-            <FaqList items={FAQS} />
+            <FaqList
+              items={FAQS}
+              searchable
+              searchPlaceholder="Filter questions about freelancers and delivery firms..."
+            />
           </div>
         </Container>
       </section>

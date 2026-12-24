@@ -39,7 +39,11 @@ export default function FaqHubPage() {
       </AnswerCapsule>
       <section id="faq" className="py-16">
         <Container className="max-w-3xl">
-          <FaqList items={items} />
+          <FaqList
+            items={items}
+            searchable
+            searchPlaceholder="Search all company and service FAQs (e.g. SEO, mobile, pricing, timeline)..."
+          />
         </Container>
       </section>
       <CtaBand />
