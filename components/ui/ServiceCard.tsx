@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useCallback } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/content/services";
 
@@ -13,13 +16,20 @@ export function ServiceCard({
 }) {
   const indexLabel = typeof index === "number" ? `${String(index + 1).padStart(2, "0")}.` : null;
 
+  const handlePointerMove = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  }, []);
+
   return (
     <article
-      className={`card-surface group flex h-full flex-col justify-between p-6 sm:p-7 ${
+      onPointerMove={handlePointerMove}
+      className={`service-card-glow group flex h-full flex-col justify-between p-6 sm:p-7 ${
         featuredSpan ? "lg:col-span-2" : ""
       }`}
     >
-      <div>
+      <div className="relative z-10">
         <div className="flex items-center justify-between gap-4 text-xs text-ink-muted">
           <span className="font-medium tracking-[0.06em] text-gold">
             {indexLabel ? (
@@ -39,7 +49,7 @@ export function ServiceCard({
         <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">{service.summary}</p>
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4 border-t border-rule pt-4">
+      <div className="relative z-10 mt-7 flex items-center justify-between gap-4 border-t border-rule pt-4 transition-colors duration-200 group-hover:border-gold/30">
         <p className="truncate text-xs text-ink-muted">{service.tags.join(" · ")}</p>
         <Link
           href={`/services/${service.slug}`}

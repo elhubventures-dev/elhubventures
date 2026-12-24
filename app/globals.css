@@ -191,6 +191,83 @@ h3,
   border-color: var(--rule-strong);
 }
 
+.service-card-glow {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.service-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--gold) 72%, transparent),
+    color-mix(in srgb, var(--gold) 18%, transparent) 45%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.service-card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--gold) 7%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.service-card-glow:hover,
+.service-card-glow:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 48%, var(--rule));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent),
+    0 16px 34px -14px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 0 26px -8px color-mix(in srgb, var(--gold) 26%, transparent);
+}
+
+.service-card-glow:hover::before,
+.service-card-glow:focus-within::before,
+.service-card-glow:hover::after,
+.service-card-glow:focus-within::after {
+  opacity: 1;
+}
+
+[data-theme="dark"] .service-card-glow:hover,
+[data-theme="dark"] .service-card-glow:focus-within,
+.dark .service-card-glow:hover,
+.dark .service-card-glow:focus-within {
+  border-color: color-mix(in srgb, var(--gold) 58%, var(--rule));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 24%, transparent),
+    0 18px 38px -14px rgba(0, 0, 0, 0.52),
+    0 0 30px -8px color-mix(in srgb, var(--gold) 28%, transparent);
+}
+
 .editorial-hero {
   background-color: var(--paper);
   background-image: radial-gradient(
@@ -464,6 +541,8 @@ h3,
 
   .img-zoom:hover img,
   .card-surface:hover,
+  .service-card-glow:hover,
+  .service-card-glow:focus-within,
   .group:hover .monogram-mark,
   .group:active .monogram-mark {
     transform: none;
