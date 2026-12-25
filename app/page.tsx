@@ -6,6 +6,7 @@ import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer"
 import { LogoMarquee } from "@/components/interactive/LogoMarquee";
 import { ProcessExplorer } from "@/components/interactive/ProcessExplorer";
 import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
+import { SeoGrowthCalculator } from "@/components/interactive/SeoGrowthCalculator";
 import { TestimonialReviewModal } from "@/components/interactive/TestimonialReviewModal";
 import { CertificateButton } from "@/components/layout/CertificateButton";
 import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
@@ -236,6 +237,24 @@ export default function HomePage() {
               </Reveal>
             ))}
           </ol>
+
+          <div id="seo-calculator" className="mt-14 scroll-mt-24">
+            <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.12em] text-gold">
+                  12-Month Growth Projection
+                </p>
+                <h3 className="mt-1.5 font-display text-2xl font-medium text-ink sm:text-3xl">
+                  Model your inbound visitor and revenue trajectory.
+                </h3>
+              </div>
+              <p className="max-w-md text-xs leading-relaxed text-ink-muted sm:text-right">
+                Select an industry baseline or enter your funnel figures to compare flat organic
+                traffic against a 12-month technical SEO and GEO program.
+              </p>
+            </div>
+            <SeoGrowthCalculator showServiceLink />
+          </div>
         </Container>
       </section>
 

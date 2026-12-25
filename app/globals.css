@@ -548,6 +548,52 @@ h3,
   }
 }
 
+.editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--rule-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.editorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--gold);
+  border: 2px solid var(--paper-raised);
+  box-shadow: 0 0 0 1px var(--gold);
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.editorial-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--gold-hover);
+}
+
+.editorial-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--gold);
+  border: 2px solid var(--paper-raised);
+  box-shadow: 0 0 0 1px var(--gold);
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.editorial-range::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  background: var(--gold-hover);
+}
+
+.editorial-range:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

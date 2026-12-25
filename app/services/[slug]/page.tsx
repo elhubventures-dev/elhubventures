@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { ProcessExplorer } from "@/components/interactive/ProcessExplorer";
+import { SeoGrowthCalculator } from "@/components/interactive/SeoGrowthCalculator";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -116,6 +117,21 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
         </Container>
       </section>
+
+      {service.slug === "seo-services" ? (
+        <section id="seo-calculator" className="border-t border-rule bg-paper py-20">
+          <Container>
+            <SectionHeader
+              eyebrow="12-Month Growth Projection"
+              title="Estimate your organic traffic and revenue lift."
+              description="Model how phased technical SEO, schema markup, and commercial content clusters compound inbound visitors and pipeline over 12 months."
+            />
+            <div className="mt-10">
+              <SeoGrowthCalculator />
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       {seo?.definitions.length ? (
         <section id="definitions" className="border-t border-rule bg-paper-raised py-20">
