@@ -15,8 +15,8 @@ export function BrandLogo({ size = "header" }: BrandLogoProps) {
   const markClass = size === "footer" ? "h-10 w-10" : "h-8 w-8 sm:h-9 sm:w-9";
   const textClass =
     size === "footer"
-      ? "text-lg sm:text-xl tracking-[0.06em]"
-      : "text-sm sm:text-base tracking-[0.08em]";
+      ? "text-lg sm:text-xl tracking-[-0.015em]"
+      : "text-sm sm:text-base tracking-[-0.01em]";
 
   const handleMouseEnter = () => {
     if (isHeader) {
@@ -31,7 +31,7 @@ export function BrandLogo({ size = "header" }: BrandLogoProps) {
       onMouseEnter={handleMouseEnter}
       className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-ink transition-colors duration-150"
     >
-      {/* Architectural interlocking EH monogram with SVG draw & interactive hover re-trace */}
+      {/* Swiss Architectural Chamfered Prism EH Mark with SVG stroke-draw & interactive re-trace */}
       <svg
         viewBox="0 0 40 40"
         fill="none"
@@ -39,65 +39,61 @@ export function BrandLogo({ size = "header" }: BrandLogoProps) {
         className={`${markClass} monogram-mark shrink-0 overflow-visible`}
         aria-hidden="true"
       >
-        {/* Subtle warm brass corner brackets revealed on hover */}
+        {/* Subtle calibration ticks revealed on hover */}
         {isHeader ? (
-          <g className="monogram-corner" stroke="var(--gold)" strokeWidth="1.4" strokeLinecap="square">
-            <path d="M1 7V1H7" />
-            <path d="M33 1H39V7" />
-            <path d="M39 33V39H33" />
-            <path d="M7 39H1V33" />
+          <g className="monogram-corner" stroke="var(--gold)" strokeWidth="1.4" strokeLinecap="round">
+            <path d="M1 8V2.5L2.5 1H8" />
+            <path d="M32 1H37.5L39 2.5V8" />
+            <path d="M39 32V37.5L37.5 39H32" />
+            <path d="M8 39H2.5L1 37.5V32" />
           </g>
         ) : null}
 
-        {/* Outer architectural hairline frame */}
-        <rect
-          x="1"
-          y="1"
-          width="38"
-          height="38"
-          rx="2"
+        {/* Chamfered architectural outer octagon frame */}
+        <path
+          d="M9 2H31L38 9V31L31 38H9L2 31V9L9 2Z"
           pathLength={1}
           stroke="currentColor"
-          strokeOpacity="0.24"
-          strokeWidth="1.25"
+          strokeOpacity="0.22"
+          strokeWidth="1.35"
           className={isHeader ? "monogram-stroke monogram-frame" : ""}
         />
 
-        {/* Sculpted E arc */}
+        {/* Structural E spine & top/bottom beams */}
         <path
-          d="M17.5 11H12.5C9.74 11 7.5 13.24 7.5 16V24C7.5 26.76 9.74 29 12.5 29H17.5"
+          d="M17.5 12H10.5V28H17.5"
           pathLength={1}
           stroke="currentColor"
-          strokeWidth="2.1"
+          strokeWidth="2.4"
           strokeLinecap="square"
           className={isHeader ? "monogram-stroke monogram-e" : ""}
         />
 
-        {/* Architectural H verticals */}
+        {/* Parallel H architectural columns */}
         <path
-          d="M22 10.5V29.5"
+          d="M22.5 11.5V28.5"
           pathLength={1}
           stroke="currentColor"
-          strokeWidth="2.1"
+          strokeWidth="2.4"
           strokeLinecap="square"
           className={isHeader ? "monogram-stroke monogram-h-left" : ""}
         />
         <path
-          d="M31.5 10.5V29.5"
+          d="M30 11.5V28.5"
           pathLength={1}
           stroke="currentColor"
-          strokeWidth="2.1"
+          strokeWidth="2.4"
           strokeLinecap="square"
           className={isHeader ? "monogram-stroke monogram-h-right" : ""}
         />
 
-        {/* Signature antique-brass ligature bridging E into H — re-traces cleanly on hover */}
+        {/* Sovereign Cobalt conduit bridge linking E to H — re-traces on hover */}
         <path
           key={hoverCycle}
-          d="M8.5 20H18.5C21.5 20 22.5 18 25 18H31.5"
+          d="M10.5 20H30"
           pathLength={1}
           stroke="var(--gold)"
-          strokeWidth="2.15"
+          strokeWidth="2.5"
           strokeLinecap="square"
           className={
             isHeader
@@ -107,13 +103,23 @@ export function BrandLogo({ size = "header" }: BrandLogoProps) {
               : ""
           }
         />
+
+        {/* Precision anchor node */}
+        <rect
+          x="28.5"
+          y="18.5"
+          width="3"
+          height="3"
+          fill="var(--gold)"
+          className="transition-transform duration-150 group-hover:scale-110"
+        />
       </svg>
 
       <span
-        className={`font-display font-semibold uppercase leading-none transition-colors duration-150 group-hover:text-ink ${textClass}`}
+        className={`font-display font-bold uppercase leading-none transition-colors duration-150 group-hover:text-ink ${textClass}`}
       >
         EL-HUB{" "}
-        <span className="font-normal text-gold transition-colors duration-150 group-hover:text-gold-hover">
+        <span className="font-medium text-gold transition-colors duration-150 group-hover:text-gold-hover">
           VENTURES
         </span>
       </span>

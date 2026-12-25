@@ -593,7 +593,7 @@ export function SeoGrowthCalculator({
                     onClick={() => setPace(option.id)}
                     className={`whitespace-nowrap px-2.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                       active
-                        ? "bg-gold text-[#fffcf7] dark:text-[#12151c]"
+                        ? "bg-gold text-[#ffffff] dark:text-[#070b14]"
                         : "text-ink-muted hover:text-ink"
                     }`}
                   >

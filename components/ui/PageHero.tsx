@@ -27,11 +27,11 @@ export function PageHero({
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="hero-enter hero-enter-d1 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-medium leading-[1.1] tracking-[-0.015em] text-ink">
+        <h1 className="hero-enter hero-enter-d1 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink">
           {title}
         </h1>
         <span
-          className="hero-rule mt-7 block h-px w-16 bg-gold"
+          className="hero-rule mt-7 block h-[2px] w-14 bg-gold"
           aria-hidden="true"
         />
         {pullQuote ? (

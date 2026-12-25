@@ -25,9 +25,9 @@ export function CalendlyInlineEmbed({
     const params = new URLSearchParams({
       hide_gdpr_banner: "1",
       hide_event_type_details: compactHeader ? "1" : "0",
-      background_color: isDark ? "1a1e28" : "fffcf7",
-      text_color: isDark ? "f6f3ec" : "12151c",
-      primary_color: isDark ? "d4b45a" : "8a6d14",
+      background_color: isDark ? "0f1624" : "ffffff",
+      text_color: isDark ? "f8fafc" : "0b1120",
+      primary_color: isDark ? "60a5fa" : "1d4ed8",
     });
 
     if (prefillName?.trim()) {

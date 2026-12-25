@@ -52,12 +52,12 @@ export default function HomePage() {
                 Abuja HQ · Ontario · Birmingham · Limbe
               </p>
 
-              <h1 className="hero-enter hero-enter-d1 mt-5 font-display text-[clamp(2.5rem,5vw,4.35rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ink">
+              <h1 className="hero-enter hero-enter-d1 mt-5 font-display text-[clamp(2.5rem,5vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink">
                 Code. Connect.{" "}
-                <span className="italic text-gold">Conquer.</span>
+                <span className="text-gold">Conquer.</span>
               </h1>
 
-              <span className="hero-rule mt-7 block h-px w-16 bg-gold" aria-hidden="true" />
+              <span className="hero-rule mt-7 block h-[2px] w-14 bg-gold" aria-hidden="true" />
 
               <p className="hero-enter hero-enter-d2 mt-7 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 EL-HUB VENTURES designs, engineers, and scales production web and mobile platforms —
@@ -84,26 +84,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="hero-enter hero-enter-d2 relative min-h-[280px] overflow-hidden border border-rule bg-paper-subtle lg:col-span-5 lg:min-h-[440px]">
+            <div className="hero-enter hero-enter-d2 relative min-h-[280px] overflow-hidden rounded-md border border-rule bg-paper-subtle shadow-[0_18px_48px_-24px_rgba(11,17,32,0.28)] lg:col-span-5 lg:min-h-[440px]">
               <Image
-                src="/assets/images/rebrand/hero-studio.jpg"
-                alt="EL-HUB VENTURES architectural engineering studio in warm travertine, obsidian steel, and brushed brass"
+                src="/assets/images/rebrand/v2-hero-studio.jpg"
+                alt="EL-HUB VENTURES architectural software engineering headquarters in frameless glass, matte dark slate, and brushed steel"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151c]/75 via-[#12151c]/15 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-[#f6f3ec]">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1120]/82 via-[#0b1120]/18 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-[#f8fafc]">
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.08em] text-[#d4b45a]">
+                  <p className="font-mono text-[11px] tracking-[0.08em] text-[#60a5fa]">
                     Engineering &amp; Growth Practice
                   </p>
-                  <p className="mt-1 font-display text-lg">Abuja · Four Global Hubs</p>
+                  <p className="mt-1 font-display text-lg font-medium tracking-[-0.01em]">
+                    Abuja · Four Global Hubs
+                  </p>
                 </div>
                 <Link
                   href="#hubs"
-                  className="shrink-0 whitespace-nowrap border border-[#f6f3ec]/35 bg-[#12151c]/60 px-3 py-1.5 text-xs font-medium text-[#f6f3ec] backdrop-blur-sm transition-colors hover:border-[#d4b45a] hover:text-[#d4b45a]"
+                  className="shrink-0 whitespace-nowrap rounded-sm border border-[#f8fafc]/35 bg-[#0b1120]/65 px-3 py-1.5 text-xs font-medium text-[#f8fafc] backdrop-blur-sm transition-colors hover:border-[#60a5fa] hover:text-[#60a5fa]"
                 >
                   Live desk hours
                 </Link>
@@ -406,7 +408,7 @@ export default function HomePage() {
               <div className="mt-8 space-y-3 border-t border-rule pt-6">
                 <ProtectedDocLink
                   href="/assets/docs/ElHub_Investment_Agreement.pdf"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-gold px-5 py-2.5 text-sm font-semibold text-[#fffcf7] transition-colors hover:bg-gold-hover dark:text-[#12151c]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-[#ffffff] transition-colors hover:bg-gold-hover dark:text-[#070b14]"
                 >
                   Download investment agreement (PDF)
                 </ProtectedDocLink>

@@ -14,7 +14,7 @@ export function SectionHeader({
       {eyebrow ? (
         <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-gold">{eyebrow}</p>
       ) : null}
-      <h2 className="font-display text-3xl font-medium leading-[1.16] tracking-[-0.01em] text-ink sm:text-4xl">
+      <h2 className="font-display text-3xl font-semibold leading-[1.14] tracking-[-0.02em] text-ink sm:text-4xl">
         {title}
       </h2>
       {description ? (

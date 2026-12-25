@@ -81,7 +81,7 @@ export function WhatsAppWidget() {
 
       <button
         type="button"
-        className="flex h-11 w-11 items-center justify-center rounded-sm bg-gold text-[#fffcf7] shadow-sm transition-colors duration-150 hover:bg-gold-hover dark:text-[#12151c]"
+        className="flex h-11 w-11 items-center justify-center rounded-md bg-gold text-[#ffffff] shadow-sm transition-colors duration-150 hover:bg-gold-hover dark:text-[#070b14]"
         aria-expanded={open}
         aria-controls="whatsapp-menu"
         aria-label={open ? "Close WhatsApp desk options" : "Open WhatsApp desk options"}

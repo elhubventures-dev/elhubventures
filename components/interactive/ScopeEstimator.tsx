@@ -236,7 +236,7 @@ export function ScopeEstimator() {
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border text-xs transition-colors ${
                       active
-                        ? "border-gold bg-gold text-[#fffcf7] dark:text-[#12151c]"
+                        ? "border-gold bg-gold text-[#ffffff] dark:text-[#070b14]"
                         : "border-rule-strong"
                     }`}
                     aria-hidden="true"
@@ -296,7 +296,7 @@ export function ScopeEstimator() {
                 aria-pressed={pace === "accelerated"}
                 onClick={() => setPace("accelerated")}
                 className={`whitespace-nowrap px-3 py-2 text-xs font-semibold transition-colors ${
-                  pace === "accelerated" ? "bg-gold text-[#fffcf7] dark:text-[#12151c]" : "text-ink-muted hover:text-ink"
+                  pace === "accelerated" ? "bg-gold text-[#ffffff] dark:text-[#070b14]" : "text-ink-muted hover:text-ink"
                 }`}
               >
                 Accelerated

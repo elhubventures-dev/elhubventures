@@ -308,8 +308,8 @@ export const PORTFOLIO = [
     tag: "Web & SaaS",
     body: "Real-time financial analytics platform with sub-second dashboards and automated executive reporting.",
     stack: ["Next.js", "Node.js", "PostgreSQL", "AWS"],
-    image: "/assets/images/rebrand/showcase-fintrack.jpg",
-    alt: "Editorial studio showcase for FinTrack Pro financial analytics platform",
+    image: "/assets/images/rebrand/v2-fintrack.jpg",
+    alt: "Architectural studio showcase for FinTrack Pro financial analytics platform",
   },
   {
     slug: "healthpulse",
@@ -317,8 +317,8 @@ export const PORTFOLIO = [
     tag: "Mobile",
     body: "Cross-platform health & telemedicine product paired with a structured organic acquisition engine.",
     stack: ["Flutter", "Firebase", "Technical SEO"],
-    image: "/assets/images/rebrand/showcase-health.jpg",
-    alt: "Editorial studio showcase for HealthPulse mobile wellness and telemedicine product",
+    image: "/assets/images/rebrand/v2-health.jpg",
+    alt: "Architectural studio showcase for HealthPulse mobile wellness and telemedicine product",
   },
   {
     slug: "marketedge",
@@ -326,8 +326,8 @@ export const PORTFOLIO = [
     tag: "Commerce",
     body: "High-throughput multi-vendor marketplace engineered for promotional traffic spikes and instant inventory sync.",
     stack: ["React", "GraphQL", "Stripe", "Kubernetes"],
-    image: "/assets/images/rebrand/showcase-commerce.jpg",
-    alt: "Editorial architectural showcase for MarketEdge multi-vendor commerce platform",
+    image: "/assets/images/rebrand/v2-commerce.jpg",
+    alt: "Architectural product showcase for MarketEdge multi-vendor commerce platform",
   },
   {
     slug: "teamsync",

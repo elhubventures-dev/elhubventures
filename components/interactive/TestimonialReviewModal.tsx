@@ -128,12 +128,12 @@ export function TestimonialReviewModal({
         >
           <button
             type="button"
-            className="absolute inset-0 bg-[#12151c]/70 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#070b14]/70 backdrop-blur-[2px]"
             aria-label="Close reviews modal"
             onClick={() => setOpen(false)}
           />
 
-          <div className="panel-fade relative z-10 flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden border border-rule bg-paper shadow-[0_28px_80px_rgba(18,21,28,0.38)]">
+          <div className="panel-fade relative z-10 flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-md border border-rule bg-paper shadow-[0_28px_80px_rgba(7,11,20,0.42)]">
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-rule bg-paper-raised px-6 py-5 sm:px-8">
               <div>
@@ -207,7 +207,7 @@ export function TestimonialReviewModal({
                         onClick={() => setDiscipline(item)}
                         className={`whitespace-nowrap border px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                           active
-                            ? "border-gold bg-gold text-[#fffcf7] dark:text-[#12151c]"
+                            ? "border-gold bg-gold text-[#ffffff] dark:text-[#070b14]"
                             : "border-rule bg-paper text-ink-muted hover:border-rule-strong hover:text-ink"
                         }`}
                       >

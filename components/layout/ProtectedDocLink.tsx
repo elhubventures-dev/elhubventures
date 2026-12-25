@@ -69,7 +69,7 @@ export function ProtectedDocLink({
               <a
                 href={href}
                 download
-                className="inline-flex items-center justify-center rounded-sm bg-gold px-5 py-2.5 text-sm font-semibold text-[#fffcf7] transition-colors hover:bg-gold-hover dark:text-[#12151c]"
+                className="inline-flex items-center justify-center rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-[#ffffff] transition-colors hover:bg-gold-hover dark:text-[#070b14]"
               >
                 Download PDF
               </a>

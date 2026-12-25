@@ -270,8 +270,8 @@ export function CaseStudyExplorer({
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151c]/55 via-transparent to-transparent" />
-              <span className="absolute bottom-4 left-5 font-mono text-xs tabular-nums text-[#f6f3ec]">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1120]/65 via-transparent to-transparent" />
+              <span className="absolute bottom-4 left-5 font-mono text-xs tabular-nums text-[#f8fafc]">
                 {String(index + 1).padStart(2, "0")} · {study.timeline}
               </span>
             </button>
@@ -339,12 +339,12 @@ export function CaseStudyExplorer({
         >
           <button
             type="button"
-            className="absolute inset-0 bg-[#12151c]/65 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#070b14]/70 backdrop-blur-[2px]"
             aria-label="Close case study drawer"
             onClick={() => setSelectedStudy(null)}
           />
 
-          <div className="panel-fade relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-rule bg-paper shadow-[0_24px_80px_rgba(18,21,28,0.35)]">
+          <div className="panel-fade relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-rule bg-paper shadow-[0_24px_80px_rgba(7,11,20,0.4)]">
             <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-rule bg-paper/95 px-6 py-4 backdrop-blur-md sm:px-8">
               <div className="flex items-center gap-2 text-xs text-ink-muted">
                 <span className="font-semibold text-gold">{selectedStudy.brand}</span>
@@ -415,7 +415,7 @@ export function CaseStudyExplorer({
                       onClick={() => setComparisonMode("after")}
                       className={`whitespace-nowrap px-3 py-1.5 text-xs font-semibold transition-colors ${
                         comparisonMode === "after"
-                          ? "bg-gold text-[#fffcf7] dark:text-[#12151c]"
+                          ? "bg-gold text-[#ffffff] dark:text-[#070b14]"
                           : "text-ink-muted hover:text-ink"
                       }`}
                     >

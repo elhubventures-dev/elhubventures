@@ -13,11 +13,11 @@ type ButtonProps = {
 
 const variants = {
   primary:
-    "bg-gold text-[#fffcf7] dark:text-[#12151c] hover:bg-gold-hover border border-transparent",
+    "bg-gold text-[#ffffff] dark:text-[#070b14] hover:bg-gold-hover border border-transparent shadow-[0_1px_2px_rgba(11,17,32,0.12)]",
   secondary:
     "border border-rule-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
   inverse:
-    "border border-[#f6f3ec]/45 bg-transparent text-[#f6f3ec] hover:border-[#f6f3ec] hover:bg-[#f6f3ec] hover:text-[#12151c]",
+    "border border-[#f8fafc]/40 bg-transparent text-[#f8fafc] hover:border-[#f8fafc] hover:bg-[#f8fafc] hover:text-[#0b1120]",
   ghost: "text-ink hover:text-gold border border-transparent px-0",
 };
 
@@ -31,7 +31,7 @@ export function Button({
   disabled,
   external,
 }: ButtonProps) {
-  const classes = `inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-5 py-2.5 text-sm font-semibold tracking-[0.01em] transition-[transform,color,background-color,border-color] duration-150 hover:-translate-y-px active:scale-[0.99] disabled:pointer-events-none disabled:opacity-55 ${variants[variant]} ${className}`;
+  const classes = `inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-sm font-semibold tracking-[-0.005em] transition-[transform,color,background-color,border-color,box-shadow] duration-150 hover:-translate-y-px active:scale-[0.99] disabled:pointer-events-none disabled:opacity-55 ${variants[variant]} ${className}`;
 
   if (href) {
     if (external) {

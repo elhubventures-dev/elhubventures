@@ -57,7 +57,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "Faster onboarding increased paid acquisition by 68% and cut early-stage churn within the first quarter.",
     metrics: ["+68% conversion", "1.3s page load", "99.95% uptime"],
     featured: true,
-    image: "/assets/images/rebrand/showcase-fintrack.jpg",
+    image: "/assets/images/rebrand/v2-fintrack.jpg",
   },
   {
     slug: "marketedge",
@@ -86,7 +86,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "Higher completed order volume during promotions and a 35% drop in monthly infrastructure cost.",
     metrics: ["+42% checkout completion", "10x traffic capacity", "−35% infrastructure cost"],
     featured: true,
-    image: "/assets/images/rebrand/showcase-commerce.jpg",
+    image: "/assets/images/rebrand/v2-commerce.jpg",
   },
   {
     slug: "healthpulse",
@@ -115,7 +115,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "Organic search became a dependable, compounding acquisition channel without relying solely on paid media.",
     metrics: ["+214% organic traffic", "+51% booked consultations", "Top 3 for 19 keywords"],
     featured: true,
-    image: "/assets/images/rebrand/showcase-health.jpg",
+    image: "/assets/images/rebrand/v2-health.jpg",
   },
   {
     slug: "teamsync",

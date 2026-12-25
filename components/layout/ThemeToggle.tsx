@@ -49,7 +49,7 @@ export function ThemeToggle({
         onClick={() => setTheme("dark")}
         aria-pressed={isDark}
         className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
-          isDark ? "bg-gold text-[#12151c]" : "text-ink-muted hover:text-ink"
+          isDark ? "bg-gold text-[#070b14]" : "text-ink-muted hover:text-ink"
         }`}
       >
         <Moon className="h-3.5 w-3.5" aria-hidden="true" />
