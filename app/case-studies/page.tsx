@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CaseStudyExplorer } from "@/components/interactive/CaseStudyExplorer";
+import { ClientPortalPreview } from "@/components/interactive/ClientPortalPreview";
 import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
 import { TestimonialReviewModal } from "@/components/interactive/TestimonialReviewModal";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
@@ -53,7 +54,20 @@ export default function CaseStudiesPage() {
         </Container>
       </section>
 
-      <section className="border-t border-rule bg-paper-raised py-20">
+      <section id="client-portal" className="scroll-mt-24 border-t border-rule bg-paper-raised py-20">
+        <Container>
+          <SectionHeader
+            eyebrow="Client Delivery Portal"
+            title="Inspect how active engagements are governed week by week."
+            description="Test-drive a live client workspace showing sprint deliverables, architecture milestone sign-offs, automated QA gates, and SLA performance."
+          />
+          <div className="mt-10">
+            <ClientPortalPreview />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule bg-paper py-20">
         <Container>
           <SectionHeader
             eyebrow="Estimate Your Build"

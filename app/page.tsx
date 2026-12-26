@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { CaseStudyExplorer } from "@/components/interactive/CaseStudyExplorer";
+import { ClientPortalPreview } from "@/components/interactive/ClientPortalPreview";
 import { EngagementModelsGrid } from "@/components/interactive/EngagementModelsGrid";
 import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer";
 import { LogoMarquee } from "@/components/interactive/LogoMarquee";
@@ -210,6 +211,24 @@ export default function HomePage() {
           />
           <div className="mt-10">
             <ProcessExplorer />
+          </div>
+
+          <div id="client-portal" className="mt-16 scroll-mt-24">
+            <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.12em] text-gold">
+                  Interactive Client Portal Preview
+                </p>
+                <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+                  See how clients govern sprints, milestones, QA, and SLAs.
+                </h3>
+              </div>
+              <p className="max-w-md text-xs leading-relaxed text-ink-muted sm:text-right">
+                Switch between sample engagements, filter sprint deliverables, approve staging
+                release gates, and inspect SLA velocity live.
+              </p>
+            </div>
+            <ClientPortalPreview />
           </div>
         </Container>
       </section>
