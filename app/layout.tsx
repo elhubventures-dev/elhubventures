@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Outfit } from "next/font/google";
 import { CommandSearch } from "@/components/interactive/CommandSearch";
+import { BackToTopButton } from "@/components/layout/BackToTopButton";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { CurrencyProvider } from "@/components/layout/CurrencyProvider";
 import { DeploymentStatusBanner } from "@/components/layout/DeploymentStatusBanner";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="print:hidden">
                 <SiteFooter />
                 <CookieBanner />
+                <BackToTopButton />
                 <WhatsAppWidget />
               </div>
               <CommandSearch items={searchIndex} />
