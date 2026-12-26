@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources/statistics",
     "/resources/agency-vs-freelancer",
     "/services",
+    "/trust",
   ];
 
   const serviceEntries = SERVICES.map((service) => ({
@@ -38,7 +39,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${route || "/"}`,
       lastModified: lastMod,
       changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-      priority: route === "" ? 1 : route === "/contact" || route === "/services" ? 0.9 : 0.8,
+      priority:
+        route === ""
+          ? 1
+          : route === "/contact" || route === "/services"
+            ? 0.9
+            : route === "/trust"
+              ? 0.85
+              : 0.8,
     })),
     ...serviceEntries,
     ...insightEntries,

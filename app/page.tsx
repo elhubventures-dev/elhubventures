@@ -472,12 +472,26 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-rule py-7" aria-label="Security and data handling notice">
-        <Container className="grid gap-4 text-xs text-ink-muted sm:grid-cols-3">
-          {TRUST_NOTES.map((note) => (
-            <p key={note.title}>
-              <strong className="font-semibold text-ink">{note.title}:</strong> {note.body}
-            </p>
-          ))}
+        <Container>
+          <div className="grid gap-4 text-xs text-ink-muted sm:grid-cols-3">
+            {TRUST_NOTES.map((note) => (
+              <p key={note.title}>
+                <strong className="font-semibold text-ink">{note.title}:</strong> {note.body}
+              </p>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 text-xs">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+              100% Client IP · Mutual NDA · OWASP ASVS · NDPR · GDPR · PIPEDA
+            </span>
+            <Link
+              href="/trust"
+              className="inline-flex items-center gap-1.5 font-medium text-gold transition-colors hover:text-gold-hover"
+            >
+              Explore Security, IP &amp; Compliance Trust Center
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </Container>
       </section>
 

@@ -82,6 +82,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/trust" className="text-ink-muted transition-colors hover:text-ink">
+                Trust &amp; Security Center
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy" className="text-ink-muted transition-colors hover:text-ink">
                 Privacy Policy
               </Link>
