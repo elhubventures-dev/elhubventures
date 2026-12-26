@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight, BarChart3, RotateCcw, Table2 } from "lucide-react";
+import { useCurrency } from "@/components/layout/CurrencyProvider";
+import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
 import { Button } from "@/components/ui/Button";
 
 type GrowthPace = "steady" | "compounding" | "aggressive";
@@ -127,21 +129,6 @@ function formatCompactNumber(value: number) {
   return String(Math.round(value));
 }
 
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(Math.round(value));
-}
-
-function formatCompactCurrency(value: number) {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(2)}M`;
-  if (value >= 10_000) return `$${Math.round(value / 1_000)}k`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(1)}k`;
-  return `$${Math.round(value)}`;
-}
-
 function clamp(value: number, min: number, max: number) {
   if (Number.isNaN(value)) return min;
   return Math.min(max, Math.max(min, value));
@@ -152,6 +139,14 @@ export function SeoGrowthCalculator({
 }: {
   showServiceLink?: boolean;
 }) {
+  const {
+    currency,
+    config,
+    convertFromUsd,
+    convertToUsd,
+    formatFromUsd,
+    formatCompactFromUsd,
+  } = useCurrency();
   const defaultPreset = INDUSTRY_PRESETS[0];
 
   const [activePreset, setActivePreset] = useState<string>(defaultPreset.id);
@@ -249,11 +244,11 @@ export function SeoGrowthCalculator({
         : 0;
 
     const briefSummary = [
-      `SEO & Traffic Growth Projection (12-Month Model):`,
-      `Baseline: ${formatNumber(monthlyVisitors)} monthly organic visitors (${visitorToLeadRate.toFixed(1)}% lead rate, ${leadToCustomerRate}% close rate, ${formatCurrency(averageDealValue)} avg. deal).`,
-      `Selected program pace: ${paceConfig.label} (${formatCurrency(paceConfig.monthlyRetainer)}/mo benchmark).`,
+      `SEO & Traffic Growth Projection (12-Month Model · ${currency}):`,
+      `Baseline: ${formatNumber(monthlyVisitors)} monthly organic visitors (${visitorToLeadRate.toFixed(1)}% lead rate, ${leadToCustomerRate}% close rate, ${formatFromUsd(averageDealValue)} avg. deal).`,
+      `Selected program pace: ${paceConfig.label} (${formatFromUsd(paceConfig.monthlyRetainer)}/mo benchmark).`,
       `Target Month-12 traffic: ${formatNumber(month12.projectedVisitors)}/mo (+${trafficLiftPct}%).`,
-      `Projected 12-month incremental revenue: ${formatCurrency(cumulativeIncrementalRevenue)}.`,
+      `Projected 12-month incremental revenue: ${formatFromUsd(cumulativeIncrementalRevenue)}.`,
     ].join(" ");
 
     const params = new URLSearchParams({
@@ -285,6 +280,8 @@ export function SeoGrowthCalculator({
     averageDealValue,
     pace,
     includeCroUplift,
+    currency,
+    formatFromUsd,
   ]);
 
   const inspectedMonth =
@@ -344,7 +341,7 @@ export function SeoGrowthCalculator({
         val,
         y: yForValue(val),
         label:
-          metric === "visitors" ? formatCompactNumber(val) : formatCompactCurrency(val),
+          metric === "visitors" ? formatCompactNumber(val) : formatCompactFromUsd(val),
       };
     });
 
@@ -367,7 +364,7 @@ export function SeoGrowthCalculator({
       yTicks,
       activePoint,
     };
-  }, [projection, metric, monthlyVisitors, inspectedMonth.month]);
+  }, [projection, metric, monthlyVisitors, inspectedMonth.month, formatCompactFromUsd]);
 
   return (
     <div className="border border-rule bg-paper-raised">
@@ -403,14 +400,17 @@ export function SeoGrowthCalculator({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={resetDefaults}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-ink-muted transition-colors hover:text-ink"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reset model</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <CurrencyToggle />
+          <button
+            type="button"
+            onClick={resetDefaults}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Reset model</span>
+          </button>
+        </div>
       </div>
 
       {/* Main Split Grid */}
@@ -540,19 +540,20 @@ export function SeoGrowthCalculator({
                   Avg. customer value
                 </label>
                 <div className="flex items-center border border-rule bg-paper px-2 py-0.5">
-                  <span className="font-mono text-xs text-ink-muted">$</span>
+                  <span className="font-mono text-xs text-ink-muted">{config.symbol}</span>
                   <input
                     id="seo-deal-input"
                     type="number"
-                    min={100}
-                    max={100000}
-                    step={100}
-                    value={averageDealValue}
+                    min={Math.round(convertFromUsd(100))}
+                    max={Math.round(convertFromUsd(100000))}
+                    step={Math.max(50, Math.round(convertFromUsd(100)))}
+                    value={Math.round(convertFromUsd(averageDealValue))}
                     onChange={(e) => {
                       setActivePreset("custom");
-                      setAverageDealValue(clamp(Number(e.target.value), 100, 100000));
+                      const usdValue = convertToUsd(Number(e.target.value));
+                      setAverageDealValue(clamp(usdValue, 100, 100000));
                     }}
-                    className="w-16 bg-transparent text-right font-mono text-xs font-medium tabular-nums text-ink focus:outline-none"
+                    className="w-24 bg-transparent text-right font-mono text-xs font-medium tabular-nums text-ink focus:outline-none"
                   />
                 </div>
               </div>
@@ -562,7 +563,7 @@ export function SeoGrowthCalculator({
                 min={100}
                 max={15000}
                 step={100}
-                value={Math.min(15000, averageDealValue)}
+                value={Math.min(15000, Math.round(averageDealValue))}
                 onChange={(e) => {
                   setActivePreset("custom");
                   setAverageDealValue(Number(e.target.value));
@@ -605,7 +606,7 @@ export function SeoGrowthCalculator({
             <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
               {projection.paceConfig.summary}{" "}
               <span className="font-mono tabular-nums text-ink">
-                Benchmark: {formatCurrency(projection.paceConfig.monthlyRetainer)}/mo.
+                Benchmark: {formatFromUsd(projection.paceConfig.monthlyRetainer)}/mo.
               </span>
             </p>
 
@@ -657,10 +658,10 @@ export function SeoGrowthCalculator({
               <div className="pt-4 pr-3 sm:px-4 sm:pt-0">
                 <p className="text-[11px] text-ink-muted">12-mo added revenue</p>
                 <p className="mt-1 font-mono text-xl font-medium tabular-nums text-gold sm:text-2xl">
-                  +{formatCompactCurrency(projection.cumulativeIncrementalRevenue)}
+                  +{formatCompactFromUsd(projection.cumulativeIncrementalRevenue)}
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] tabular-nums text-ink-muted">
-                  M12: {formatCompactCurrency(projection.month12.projectedRevenue)}/mo
+                  M12: {formatCompactFromUsd(projection.month12.projectedRevenue)}/mo
                 </p>
               </div>
               <div className="pl-3 pt-4 sm:pl-4 sm:pt-0">
@@ -669,7 +670,7 @@ export function SeoGrowthCalculator({
                   {projection.roiMultiple.toFixed(1)}x
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] tabular-nums text-ink-muted">
-                  vs. {formatCompactCurrency(projection.annualRetainerCost)}/yr
+                  vs. {formatCompactFromUsd(projection.annualRetainerCost)}/yr
                 </p>
               </div>
             </div>
@@ -761,11 +762,11 @@ export function SeoGrowthCalculator({
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums text-ink">
-                      {formatCurrency(inspectedMonth.projectedRevenue)}/mo
+                      {formatFromUsd(inspectedMonth.projectedRevenue)}/mo
                     </span>
                   </div>
                   <span className="font-mono text-[11px] tabular-nums text-gold">
-                    +{formatCurrency(inspectedMonth.incrementalRevenue)} lift
+                    +{formatFromUsd(inspectedMonth.incrementalRevenue)} lift
                   </span>
                 </div>
 
@@ -873,7 +874,7 @@ export function SeoGrowthCalculator({
                             aria-label={`Inspect Month ${pt.month}: ${
                               metric === "visitors"
                                 ? `${formatNumber(pt.value)} projected organic visitors`
-                                : `${formatCurrency(pt.value)} projected monthly revenue`
+                                : `${formatFromUsd(pt.value)} projected monthly revenue`
                             }`}
                             className="cursor-pointer focus:outline-none"
                             onMouseEnter={() => setSelectedMonth(pt.month)}
@@ -929,7 +930,7 @@ export function SeoGrowthCalculator({
                         Current baseline (
                         {metric === "visitors"
                           ? `${formatNumber(monthlyVisitors)}/mo`
-                          : `${formatCurrency(projection.baselineRevenuePerMonth)}/mo`}
+                          : `${formatFromUsd(projection.baselineRevenuePerMonth)}/mo`}
                         )
                       </span>
                     </span>
@@ -973,10 +974,10 @@ export function SeoGrowthCalculator({
                             {formatNumber(row.projectedLeads)}
                           </td>
                           <td className="px-3 py-2 text-right text-ink">
-                            {formatCurrency(row.projectedRevenue)}
+                            {formatFromUsd(row.projectedRevenue)}
                           </td>
                           <td className="px-3 py-2 text-right text-gold">
-                            +{formatCurrency(row.cumulativeIncrementalRevenue)}
+                            +{formatFromUsd(row.cumulativeIncrementalRevenue)}
                           </td>
                         </tr>
                       );

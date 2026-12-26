@@ -16,7 +16,8 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, personGraphJsonLd } from "@/lib/seo";
-import { ENGAGEMENT_MODELS, FAQS, TEAM } from "@/lib/site";
+import { EngagementModelsGrid } from "@/components/interactive/EngagementModelsGrid";
+import { FAQS, TEAM } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -101,28 +102,9 @@ export default function AboutPage() {
       <section className="py-20">
         <Container>
           <SectionHeader eyebrow="Engagement" title="Transparent commercial models." />
-          <ol className="mt-12 divide-y divide-rule border-y border-rule">
-            {ENGAGEMENT_MODELS.map((model, index) => (
-              <Reveal
-                key={model.title}
-                delay={index * 45}
-                as="li"
-                className="grid gap-4 py-8 sm:grid-cols-[4rem_1fr_auto]"
-              >
-                <p className="font-mono text-xs font-medium tabular-nums text-gold">
-                  {String(index + 1).padStart(2, "0")}.
-                </p>
-                <div>
-                  <h3 className="font-display text-2xl font-medium text-ink">{model.title}</h3>
-                  <p className="mt-2.5 max-w-2xl text-base text-ink-muted">{model.body}</p>
-                  <p className="mt-2 font-mono text-xs text-ink-muted">{model.cadence}</p>
-                </div>
-                <p className="font-mono text-base font-medium tabular-nums text-ink sm:text-right">
-                  {model.price}
-                </p>
-              </Reveal>
-            ))}
-          </ol>
+          <div className="mt-10">
+            <EngagementModelsGrid variant="list" showToggle />
+          </div>
           <p className="mt-8 text-sm text-ink-muted">
             Communication: weekly sprint demos, async daily updates, bi-weekly leadership check-ins.
             Support SLA: critical in 1 hour, high in 4 hours, standard next business day.

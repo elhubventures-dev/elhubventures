@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { CertificateButton } from "@/components/layout/CertificateButton";
+import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
 import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -117,7 +118,10 @@ export function SiteFooter() {
           <p className="text-xs text-ink-muted">
             © {new Date().getFullYear()} EL-HUB VENTURES. Code. Connect. Conquer.
           </p>
-          <ThemeToggle variant="segmented" />
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <CurrencyToggle />
+            <ThemeToggle variant="segmented" />
+          </div>
         </Container>
       </div>
     </footer>

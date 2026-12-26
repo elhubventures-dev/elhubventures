@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { CaseStudyExplorer } from "@/components/interactive/CaseStudyExplorer";
+import { EngagementModelsGrid } from "@/components/interactive/EngagementModelsGrid";
 import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer";
 import { LogoMarquee } from "@/components/interactive/LogoMarquee";
 import { ProcessExplorer } from "@/components/interactive/ProcessExplorer";
@@ -23,7 +24,6 @@ import { getFeaturedServices } from "@/content/services";
 import { getLatestPosts } from "@/lib/posts";
 import { faqJsonLd } from "@/lib/seo";
 import {
-  ENGAGEMENT_MODELS,
   FAQS,
   PARTNER_BADGES,
   PROOF_STATS,
@@ -273,23 +273,8 @@ export default function HomePage() {
             <ScopeEstimator />
           </div>
 
-          {/* Commercial Models Summary Strip */}
-          <div className="mt-10 grid gap-5 border-t border-rule pt-10 lg:grid-cols-3">
-            {ENGAGEMENT_MODELS.map((model) => (
-              <div key={model.title} className="border border-rule bg-paper-raised p-6">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-xl font-medium text-ink">{model.title}</h3>
-                  <span className="font-mono text-sm font-medium tabular-nums text-gold">
-                    {model.price}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-sm text-ink-muted">{model.body}</p>
-                <p className="mt-4 border-t border-rule pt-3 font-mono text-xs text-ink-muted">
-                  {model.cadence}
-                </p>
-              </div>
-            ))}
-          </div>
+          {/* Live Multi-Currency Commercial Models Summary Strip */}
+          <EngagementModelsGrid variant="cards" />
         </Container>
       </section>
 

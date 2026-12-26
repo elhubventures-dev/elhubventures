@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Outfit } from "next/font/google";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { CurrencyProvider } from "@/components/layout/CurrencyProvider";
 import { DeploymentStatusBanner } from "@/components/layout/DeploymentStatusBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -67,15 +68,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <ThemeProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <SiteHeader />
-          <DeploymentStatusBanner />
-          <main id="main-content">{children}</main>
-          <SiteFooter />
-          <CookieBanner />
-          <WhatsAppWidget />
+          <CurrencyProvider>
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <SiteHeader />
+            <DeploymentStatusBanner />
+            <main id="main-content">{children}</main>
+            <SiteFooter />
+            <CookieBanner />
+            <WhatsAppWidget />
+          </CurrencyProvider>
         </ThemeProvider>
         <JsonLd data={jsonLd} />
         <JsonLd data={localBusinessJsonLd()} />

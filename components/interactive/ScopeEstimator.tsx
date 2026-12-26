@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { useCurrency } from "@/components/layout/CurrencyProvider";
+import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
 import { Button } from "@/components/ui/Button";
 
 type CapabilityOption = {
@@ -89,15 +91,8 @@ const TIERS: readonly {
   },
 ] as const;
 
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(Math.round(value / 500) * 500);
-}
-
 export function ScopeEstimator() {
+  const { currency, config, formatFromUsd, formatCompactFromUsd } = useCurrency();
   const [selectedIds, setSelectedIds] = useState<string[]>(["web", "uiux"]);
   const [tier, setTier] = useState<ScopeTier>("growth");
   const [pace, setPace] = useState<PaceOption>("standard");
@@ -166,12 +161,14 @@ export function ScopeEstimator() {
             : "flexible";
 
     const primaryService = activeCaps[0]?.contactService ?? "web";
+    const formattedRange = `${formatFromUsd(minCost, { rounded: true })} – ${formatFromUsd(maxCost, { rounded: true })}`;
+    const formattedRetainer = formatFromUsd(1500, { rounded: true });
     const scopeSummary = [
       `Selected disciplines: ${activeCaps.map((c) => c.label).join(", ")}.`,
       `Scope tier: ${tierConfig.label}.`,
       `Delivery pace: ${pace === "accelerated" ? "Accelerated squad" : "Standard cadence"}.`,
-      `Estimated range: ${formatCurrency(minCost)} – ${formatCurrency(maxCost)} (${minWeeks}–${maxWeeks} weeks).`,
-      includeRetainer ? "Interested in adding a post-launch Growth + SEO retainer ($1,500+/mo)." : "",
+      `Estimated range (${currency}): ${formattedRange} (${minWeeks}–${maxWeeks} weeks).`,
+      includeRetainer ? `Interested in adding a post-launch Growth + SEO retainer (${formattedRetainer}+/mo).` : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -188,32 +185,37 @@ export function ScopeEstimator() {
       tierLabel: tierConfig.label,
       minCost,
       maxCost,
+      formattedRange,
+      formattedRetainer,
       minWeeks,
       maxWeeks,
       sprints: Math.max(2, Math.round(minWeeks / 2)),
       recommendedModel,
       contactHref: `/contact?${params.toString()}`,
     };
-  }, [selectedIds, tier, pace, includeRetainer]);
+  }, [selectedIds, tier, pace, includeRetainer, currency, formatFromUsd]);
 
   return (
-    <div className="grid gap-8 border border-rule bg-paper-raised p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-      {/* Left Configuration Column */}
-      <div className="space-y-8 lg:col-span-7">
-        <div>
-          <div className="flex items-center justify-between gap-4">
+    <div className="rounded-md border border-rule bg-paper-raised">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule px-6 py-4 sm:px-8">
+        <CurrencyToggle showLabel />
+        <button
+          type="button"
+          onClick={resetDefaults}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Reset scope</span>
+        </button>
+      </div>
+
+      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+        {/* Left Configuration Column */}
+        <div className="space-y-8 lg:col-span-7">
+          <div>
             <p className="text-xs font-semibold tracking-[0.1em] text-gold">
               01. Select disciplines
             </p>
-            <button
-              type="button"
-              onClick={resetDefaults}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset</span>
-            </button>
-          </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {CAPABILITIES.map((cap) => {
               const active = selectedIds.includes(cap.id);
@@ -318,7 +320,7 @@ export function ScopeEstimator() {
             >
               <span>Add monthly SEO &amp; SLA retainer</span>
               <span className="font-mono tabular-nums text-gold">
-                {includeRetainer ? "Included" : "+$1.5k/mo"}
+                {includeRetainer ? "Included" : `+${formatCompactFromUsd(1500)}/mo`}
               </span>
             </button>
           </div>
@@ -326,21 +328,30 @@ export function ScopeEstimator() {
       </div>
 
       {/* Right Live Estimate Dossier */}
-      <aside className="flex flex-col justify-between border border-rule bg-paper p-6 sm:p-7 lg:col-span-5">
+      <aside className="flex flex-col justify-between rounded-sm border border-rule bg-paper p-6 sm:p-7 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-[0.1em] text-gold">Indicative Proposal</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold tracking-[0.1em] text-gold">Indicative Proposal</p>
+            <span className="font-mono text-[11px] text-ink-muted">{currency}</span>
+          </div>
           <h3 className="mt-2 font-display text-2xl font-medium text-ink">
             {estimate.recommendedModel}
           </h3>
 
           <div className="mt-6 border-y border-rule py-5">
-            <p className="text-xs text-ink-muted">Estimated investment range</p>
+            <p className="text-xs text-ink-muted">Estimated investment range ({config.name})</p>
             <p className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink sm:text-3xl">
-              {formatCurrency(estimate.minCost)} – {formatCurrency(estimate.maxCost)}
+              {estimate.formattedRange}
             </p>
             {includeRetainer ? (
               <p className="mt-2 font-mono text-xs tabular-nums text-gold">
-                + $1,500 / month post-launch Growth &amp; SEO retainer
+                + {estimate.formattedRetainer} / month post-launch Growth &amp; SEO retainer
+              </p>
+            ) : null}
+            {currency !== "USD" ? (
+              <p className="mt-2 font-mono text-[11px] tabular-nums text-ink-muted">
+                Indicative rate · 1 USD ≈ {config.symbol}
+                {config.rateFromUsd.toLocaleString("en-US")}
               </p>
             ) : null}
           </div>
@@ -378,6 +389,7 @@ export function ScopeEstimator() {
           </p>
         </div>
       </aside>
+      </div>
     </div>
   );
 }
