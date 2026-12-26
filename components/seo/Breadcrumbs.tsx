@@ -7,7 +7,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="border-b border-rule bg-paper pt-16 sm:pt-[4.5rem]"
+      className="border-b border-rule bg-paper"
     >
       <Container>
         <ol className="flex flex-wrap items-center gap-2 py-3 text-xs text-ink-muted">

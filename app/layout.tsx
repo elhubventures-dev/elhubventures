@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Outfit } from "next/font/google";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { DeploymentStatusBanner } from "@/components/layout/DeploymentStatusBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to main content
           </a>
           <SiteHeader />
+          <DeploymentStatusBanner />
           <main id="main-content">{children}</main>
           <SiteFooter />
           <CookieBanner />

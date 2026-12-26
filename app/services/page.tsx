@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ScopeEstimator } from "@/components/interactive/ScopeEstimator";
 import { ServicesDirectory } from "@/components/interactive/ServicesDirectory";
+import { TechStackMatrix } from "@/components/interactive/TechStackMatrix";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -54,7 +55,20 @@ export default function ServicesIndexPage() {
         </Container>
       </section>
 
-      <section className="border-t border-rule bg-paper-raised py-20">
+      <section id="tech-stack-matrix" className="scroll-mt-24 border-t border-rule bg-paper-raised py-20">
+        <Container>
+          <SectionHeader
+            eyebrow="Technology Stack Matrix"
+            title="Match frameworks to performance, security, and hosting needs."
+            description="Filter our vetted production stack by latency profile, compliance posture, and deployment topology. Pin up to three technologies to carry directly into your architecture brief."
+          />
+          <div className="mt-10">
+            <TechStackMatrix />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule bg-paper py-20">
         <Container>
           <SectionHeader
             eyebrow="Scope Calculator"

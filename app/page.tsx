@@ -44,7 +44,7 @@ export default function HomePage() {
   return (
     <>
       {/* Asymmetric Editorial Split Hero */}
-      <section className="editorial-hero border-b border-rule pt-28 sm:pt-32">
+      <section className="editorial-hero border-b border-rule pt-12 sm:pt-16">
         <Container className="pb-14 sm:pb-16">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col justify-center lg:col-span-7">

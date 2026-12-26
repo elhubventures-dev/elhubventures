@@ -18,7 +18,7 @@ export function PageHero({
   return (
     <section
       className={`editorial-hero border-b border-rule pb-16 sm:pb-20 ${
-        clearHeader ? "pt-28 sm:pt-36" : "pt-12 sm:pt-16"
+        clearHeader ? "pt-14 sm:pt-20" : "pt-12 sm:pt-16"
       }`}
     >
       <Container className={narrow ? "max-w-3xl" : "max-w-5xl"}>

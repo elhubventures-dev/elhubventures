@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <section className="editorial-hero pt-36 pb-28">
+    <section className="editorial-hero pt-20 pb-28">
       <Container className="max-w-xl">
         <p className="font-mono text-xs font-medium tracking-[0.12em] text-gold">404 · Not Found</p>
         <h1 className="mt-4 font-display text-4xl font-medium text-ink sm:text-5xl">
