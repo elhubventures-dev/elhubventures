@@ -1,9 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowUpRight, BarChart3, RotateCcw, Table2 } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import { ArrowUpRight, BarChart3, FileText, RotateCcw, Table2 } from "lucide-react";
 import { useCurrency } from "@/components/layout/CurrencyProvider";
 import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
+import {
+  type BriefSeoState,
+  useExecutiveBrief,
+} from "@/components/layout/ExecutiveBriefProvider";
 import { Button } from "@/components/ui/Button";
 
 type GrowthPace = "steady" | "compounding" | "aggressive";
@@ -134,6 +138,105 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
+function buildSeoSnapshot(
+  input: {
+    activePreset: string;
+    monthlyVisitors: number;
+    visitorToLeadRate: number;
+    leadToCustomerRate: number;
+    averageDealValueUsd: number;
+    pace: GrowthPace;
+    includeCroUplift: boolean;
+  },
+  customized: boolean,
+): { snapshot: BriefSeoState; months: MonthlyProjection[]; paceConfig: PaceConfig } {
+  const paceConfig = PACE_OPTIONS.find((item) => item.id === input.pace) ?? PACE_OPTIONS[1];
+  const presetLabel =
+    INDUSTRY_PRESETS.find((item) => item.id === input.activePreset)?.label ?? "Custom Funnel";
+
+  const baseLeadDecimal = input.visitorToLeadRate / 100;
+  const closeDecimal = input.leadToCustomerRate / 100;
+  const baselineRevenuePerMonth =
+    input.monthlyVisitors * baseLeadDecimal * closeDecimal * input.averageDealValueUsd;
+
+  let cumulativeIncrementalRevenue = 0;
+  let totalIncrementalVisitors = 0;
+  let totalIncrementalLeads = 0;
+
+  const months: MonthlyProjection[] = SEO_RAMP_WEIGHTS.map((weight, idx) => {
+    const month = idx + 1;
+    const multiplier = 1 + (paceConfig.month12Multiplier - 1) * weight;
+    const projectedVisitors = Math.round(input.monthlyVisitors * multiplier);
+    const incrementalVisitors = Math.max(0, projectedVisitors - input.monthlyVisitors);
+
+    const croFactor = input.includeCroUplift ? 1 + paceConfig.croUplift * weight : 1;
+    const effectiveLeadDecimal = baseLeadDecimal * croFactor;
+
+    const baselineLeads = input.monthlyVisitors * baseLeadDecimal;
+    const projectedLeads = projectedVisitors * effectiveLeadDecimal;
+    const incrementalLeads = Math.max(0, projectedLeads - baselineLeads);
+
+    const projectedCustomers = projectedLeads * closeDecimal;
+    const projectedRevenue = projectedCustomers * input.averageDealValueUsd;
+    const incrementalRevenue = Math.max(0, projectedRevenue - baselineRevenuePerMonth);
+
+    cumulativeIncrementalRevenue += incrementalRevenue;
+    totalIncrementalVisitors += incrementalVisitors;
+    totalIncrementalLeads += incrementalLeads;
+
+    return {
+      month,
+      label: `M${month}`,
+      baselineVisitors: input.monthlyVisitors,
+      projectedVisitors,
+      incrementalVisitors,
+      effectiveConversionRate: effectiveLeadDecimal * 100,
+      projectedLeads,
+      incrementalLeads,
+      projectedCustomers,
+      baselineRevenue: baselineRevenuePerMonth,
+      projectedRevenue,
+      incrementalRevenue,
+      cumulativeIncrementalRevenue,
+    };
+  });
+
+  const month12 = months[months.length - 1];
+  const annualRetainerCost = paceConfig.monthlyRetainer * 12;
+  const roiMultiple =
+    annualRetainerCost > 0 ? cumulativeIncrementalRevenue / annualRetainerCost : 0;
+  const trafficLiftPct =
+    input.monthlyVisitors > 0
+      ? Math.round(((month12.projectedVisitors - input.monthlyVisitors) / input.monthlyVisitors) * 100)
+      : 0;
+
+  return {
+    paceConfig,
+    months,
+    snapshot: {
+      activePreset: input.activePreset,
+      industryLabel: presetLabel,
+      monthlyVisitors: input.monthlyVisitors,
+      visitorToLeadRate: input.visitorToLeadRate,
+      leadToCustomerRate: input.leadToCustomerRate,
+      averageDealValueUsd: input.averageDealValueUsd,
+      pace: input.pace,
+      paceLabel: paceConfig.label,
+      monthlyRetainerUsd: paceConfig.monthlyRetainer,
+      includeCroUplift: input.includeCroUplift,
+      month12Visitors: month12.projectedVisitors,
+      trafficLiftPct,
+      totalIncrementalVisitors,
+      totalIncrementalLeads,
+      baselineRevenuePerMonthUsd: baselineRevenuePerMonth,
+      month12RevenueUsd: month12.projectedRevenue,
+      cumulativeIncrementalRevenueUsd: cumulativeIncrementalRevenue,
+      roiMultiple,
+      customized,
+    },
+  };
+}
+
 export function SeoGrowthCalculator({
   showServiceLink = false,
 }: {
@@ -147,92 +250,111 @@ export function SeoGrowthCalculator({
     formatFromUsd,
     formatCompactFromUsd,
   } = useCurrency();
+  const { brief, updateSeo } = useExecutiveBrief();
   const defaultPreset = INDUSTRY_PRESETS[0];
 
-  const [activePreset, setActivePreset] = useState<string>(defaultPreset.id);
-  const [monthlyVisitors, setMonthlyVisitors] = useState<number>(defaultPreset.monthlyVisitors);
-  const [visitorToLeadRate, setVisitorToLeadRate] = useState<number>(
-    defaultPreset.visitorToLeadRate
-  );
-  const [leadToCustomerRate, setLeadToCustomerRate] = useState<number>(
-    defaultPreset.leadToCustomerRate
-  );
-  const [averageDealValue, setAverageDealValue] = useState<number>(defaultPreset.averageDealValue);
-  const [pace, setPace] = useState<GrowthPace>("compounding");
-  const [includeCroUplift, setIncludeCroUplift] = useState<boolean>(true);
+  const {
+    activePreset,
+    monthlyVisitors,
+    visitorToLeadRate,
+    leadToCustomerRate,
+    averageDealValueUsd: averageDealValue,
+    pace,
+    includeCroUplift,
+  } = brief.seo;
+
   const [metric, setMetric] = useState<ChartMetric>("visitors");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("chart");
   const [selectedMonth, setSelectedMonth] = useState<number>(12);
 
+  const commitSeo = useCallback(
+    (
+      patch: Partial<{
+        activePreset: string;
+        monthlyVisitors: number;
+        visitorToLeadRate: number;
+        leadToCustomerRate: number;
+        averageDealValueUsd: number;
+        pace: GrowthPace;
+        includeCroUplift: boolean;
+      }>,
+      customized = true,
+    ) => {
+      const merged = {
+        activePreset,
+        monthlyVisitors,
+        visitorToLeadRate,
+        leadToCustomerRate,
+        averageDealValueUsd: averageDealValue,
+        pace,
+        includeCroUplift,
+        ...patch,
+      };
+      const { snapshot } = buildSeoSnapshot(merged, customized);
+      updateSeo(snapshot);
+    },
+    [
+      activePreset,
+      monthlyVisitors,
+      visitorToLeadRate,
+      leadToCustomerRate,
+      averageDealValue,
+      pace,
+      includeCroUplift,
+      updateSeo,
+    ],
+  );
+
   const applyPreset = (preset: IndustryPreset) => {
-    setActivePreset(preset.id);
-    setMonthlyVisitors(preset.monthlyVisitors);
-    setVisitorToLeadRate(preset.visitorToLeadRate);
-    setLeadToCustomerRate(preset.leadToCustomerRate);
-    setAverageDealValue(preset.averageDealValue);
+    commitSeo(
+      {
+        activePreset: preset.id,
+        monthlyVisitors: preset.monthlyVisitors,
+        visitorToLeadRate: preset.visitorToLeadRate,
+        leadToCustomerRate: preset.leadToCustomerRate,
+        averageDealValueUsd: preset.averageDealValue,
+      },
+      true,
+    );
   };
 
   const resetDefaults = () => {
-    applyPreset(defaultPreset);
-    setPace("compounding");
-    setIncludeCroUplift(true);
+    commitSeo(
+      {
+        activePreset: defaultPreset.id,
+        monthlyVisitors: defaultPreset.monthlyVisitors,
+        visitorToLeadRate: defaultPreset.visitorToLeadRate,
+        leadToCustomerRate: defaultPreset.leadToCustomerRate,
+        averageDealValueUsd: defaultPreset.averageDealValue,
+        pace: "compounding",
+        includeCroUplift: true,
+      },
+      false,
+    );
     setMetric("visitors");
     setDisplayMode("chart");
     setSelectedMonth(12);
   };
 
   const projection = useMemo(() => {
-    const paceConfig = PACE_OPTIONS.find((item) => item.id === pace) ?? PACE_OPTIONS[1];
-    const baseLeadDecimal = visitorToLeadRate / 100;
-    const closeDecimal = leadToCustomerRate / 100;
-    const baselineRevenuePerMonth =
-      monthlyVisitors * baseLeadDecimal * closeDecimal * averageDealValue;
-
-    let cumulativeIncrementalRevenue = 0;
-    let totalIncrementalVisitors = 0;
-    let totalIncrementalLeads = 0;
-    let totalProjectedRevenue = 0;
-    let totalBaselineRevenue = 0;
-
-    const months: MonthlyProjection[] = SEO_RAMP_WEIGHTS.map((weight, idx) => {
-      const month = idx + 1;
-      const multiplier = 1 + (paceConfig.month12Multiplier - 1) * weight;
-      const projectedVisitors = Math.round(monthlyVisitors * multiplier);
-      const incrementalVisitors = Math.max(0, projectedVisitors - monthlyVisitors);
-
-      const croFactor = includeCroUplift ? 1 + paceConfig.croUplift * weight : 1;
-      const effectiveLeadDecimal = baseLeadDecimal * croFactor;
-
-      const baselineLeads = monthlyVisitors * baseLeadDecimal;
-      const projectedLeads = projectedVisitors * effectiveLeadDecimal;
-      const incrementalLeads = Math.max(0, projectedLeads - baselineLeads);
-
-      const projectedCustomers = projectedLeads * closeDecimal;
-      const projectedRevenue = projectedCustomers * averageDealValue;
-      const incrementalRevenue = Math.max(0, projectedRevenue - baselineRevenuePerMonth);
-
-      cumulativeIncrementalRevenue += incrementalRevenue;
-      totalIncrementalVisitors += incrementalVisitors;
-      totalIncrementalLeads += incrementalLeads;
-      totalProjectedRevenue += projectedRevenue;
-      totalBaselineRevenue += baselineRevenuePerMonth;
-
-      return {
-        month,
-        label: `M${month}`,
-        baselineVisitors: monthlyVisitors,
-        projectedVisitors,
-        incrementalVisitors,
-        effectiveConversionRate: effectiveLeadDecimal * 100,
-        projectedLeads,
-        incrementalLeads,
-        projectedCustomers,
-        baselineRevenue: baselineRevenuePerMonth,
-        projectedRevenue,
-        incrementalRevenue,
-        cumulativeIncrementalRevenue,
-      };
-    });
+    const { paceConfig, months, snapshot } = buildSeoSnapshot(
+      {
+        activePreset,
+        monthlyVisitors,
+        visitorToLeadRate,
+        leadToCustomerRate,
+        averageDealValueUsd: averageDealValue,
+        pace,
+        includeCroUplift,
+      },
+      brief.seo.customized,
+    );
+    const baselineRevenuePerMonth = snapshot.baselineRevenuePerMonthUsd;
+    const cumulativeIncrementalRevenue = snapshot.cumulativeIncrementalRevenueUsd;
+    const totalIncrementalVisitors = snapshot.totalIncrementalVisitors;
+    const totalIncrementalLeads = snapshot.totalIncrementalLeads;
+    const totalProjectedRevenue = months.reduce((sum, m) => sum + m.projectedRevenue, 0);
+    const totalBaselineRevenue = baselineRevenuePerMonth * 12;
 
     const month12 = months[months.length - 1];
     const annualRetainerCost = paceConfig.monthlyRetainer * 12;
@@ -274,12 +396,14 @@ export function SeoGrowthCalculator({
       contactHref: `/contact?${params.toString()}`,
     };
   }, [
+    activePreset,
     monthlyVisitors,
     visitorToLeadRate,
     leadToCustomerRate,
     averageDealValue,
     pace,
     includeCroUplift,
+    brief.seo.customized,
     currency,
     formatFromUsd,
   ]);
@@ -442,8 +566,10 @@ export function SeoGrowthCalculator({
                   step={250}
                   value={monthlyVisitors}
                   onChange={(e) => {
-                    setActivePreset("custom");
-                    setMonthlyVisitors(clamp(Number(e.target.value), 250, 250000));
+                    commitSeo({
+                      activePreset: "custom",
+                      monthlyVisitors: clamp(Number(e.target.value), 250, 250000),
+                    });
                   }}
                   className="w-20 bg-transparent text-right font-mono text-sm font-medium tabular-nums text-ink focus:outline-none"
                 />
@@ -458,8 +584,10 @@ export function SeoGrowthCalculator({
               step={250}
               value={Math.min(100000, monthlyVisitors)}
               onChange={(e) => {
-                setActivePreset("custom");
-                setMonthlyVisitors(Number(e.target.value));
+                commitSeo({
+                  activePreset: "custom",
+                  monthlyVisitors: Number(e.target.value),
+                });
               }}
               className="editorial-range w-full"
             />
@@ -485,8 +613,10 @@ export function SeoGrowthCalculator({
                   step={0.1}
                   value={visitorToLeadRate}
                   onChange={(e) => {
-                    setActivePreset("custom");
-                    setVisitorToLeadRate(clamp(Number(e.target.value), 0.2, 15));
+                    commitSeo({
+                      activePreset: "custom",
+                      visitorToLeadRate: clamp(Number(e.target.value), 0.2, 15),
+                    });
                   }}
                   className="w-16 bg-transparent text-right font-mono text-sm font-medium tabular-nums text-ink focus:outline-none"
                 />
@@ -501,8 +631,10 @@ export function SeoGrowthCalculator({
               step={0.1}
               value={Math.min(10, visitorToLeadRate)}
               onChange={(e) => {
-                setActivePreset("custom");
-                setVisitorToLeadRate(Number(e.target.value));
+                commitSeo({
+                  activePreset: "custom",
+                  visitorToLeadRate: Number(e.target.value),
+                });
               }}
               className="editorial-range w-full"
             />
@@ -527,8 +659,10 @@ export function SeoGrowthCalculator({
                 step={1}
                 value={leadToCustomerRate}
                 onChange={(e) => {
-                  setActivePreset("custom");
-                  setLeadToCustomerRate(Number(e.target.value));
+                  commitSeo({
+                    activePreset: "custom",
+                    leadToCustomerRate: Number(e.target.value),
+                  });
                 }}
                 className="editorial-range w-full"
               />
@@ -549,9 +683,11 @@ export function SeoGrowthCalculator({
                     step={Math.max(50, Math.round(convertFromUsd(100)))}
                     value={Math.round(convertFromUsd(averageDealValue))}
                     onChange={(e) => {
-                      setActivePreset("custom");
                       const usdValue = convertToUsd(Number(e.target.value));
-                      setAverageDealValue(clamp(usdValue, 100, 100000));
+                      commitSeo({
+                        activePreset: "custom",
+                        averageDealValueUsd: clamp(usdValue, 100, 100000),
+                      });
                     }}
                     className="w-24 bg-transparent text-right font-mono text-xs font-medium tabular-nums text-ink focus:outline-none"
                   />
@@ -565,8 +701,10 @@ export function SeoGrowthCalculator({
                 step={100}
                 value={Math.min(15000, Math.round(averageDealValue))}
                 onChange={(e) => {
-                  setActivePreset("custom");
-                  setAverageDealValue(Number(e.target.value));
+                  commitSeo({
+                    activePreset: "custom",
+                    averageDealValueUsd: Number(e.target.value),
+                  });
                 }}
                 className="editorial-range w-full"
               />
@@ -591,7 +729,7 @@ export function SeoGrowthCalculator({
                     type="button"
                     role="radio"
                     aria-checked={active}
-                    onClick={() => setPace(option.id)}
+                    onClick={() => commitSeo({ pace: option.id })}
                     className={`whitespace-nowrap px-2.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                       active
                         ? "bg-gold text-[#ffffff] dark:text-[#070b14]"
@@ -614,7 +752,7 @@ export function SeoGrowthCalculator({
             <button
               type="button"
               aria-pressed={includeCroUplift}
-              onClick={() => setIncludeCroUplift((prev) => !prev)}
+              onClick={() => commitSeo({ includeCroUplift: !includeCroUplift })}
               className={`mt-4 flex w-full items-center justify-between gap-3 border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
                 includeCroUplift
                   ? "border-gold bg-paper text-ink"
@@ -995,13 +1133,17 @@ export function SeoGrowthCalculator({
                 <span>Request SEO audit with these targets</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
+              <Button href="/brief" variant="secondary">
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Export unified brief</span>
+              </Button>
               {showServiceLink ? (
                 <Button href="/services/seo-services" variant="secondary">
                   Explore SEO practice
                 </Button>
               ) : null}
             </div>
-            <p className="text-[11px] leading-relaxed text-ink-muted sm:max-w-[210px] sm:text-right">
+            <p className="text-[11px] leading-relaxed text-ink-muted sm:max-w-[200px] sm:text-right">
               Directional model based on phased crawl, schema, and cluster delivery.
             </p>
           </div>

@@ -6,11 +6,13 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   Check,
+  FileText,
   RotateCcw,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import { useExecutiveBrief } from "@/components/layout/ExecutiveBriefProvider";
 import { Button } from "@/components/ui/Button";
 
 type PerformanceTier = "Ultra-Low Latency" | "High Throughput" | "Native 60fps";
@@ -275,6 +277,7 @@ function StrengthBar({ level, max = 3, label }: { level: number; max?: number; l
 }
 
 export function TechStackMatrix() {
+  const { brief, updateTechStack } = useExecutiveBrief();
   const [performanceFilter, setPerformanceFilter] = useState<"All" | PerformanceTier>("All");
   const [securityFilter, setSecurityFilter] = useState<"All" | SecurityRating>("All");
   const [hostingFilter, setHostingFilter] = useState<"All" | HostingOption>("All");
@@ -282,7 +285,35 @@ export function TechStackMatrix() {
   const [sortBy, setSortBy] = useState<SortKey>("security");
   const [sortAsc, setSortAsc] = useState(false);
   const [expandedId, setExpandedId] = useState<string>("nextjs");
-  const [pinnedIds, setPinnedIds] = useState<string[]>(["nextjs", "postgres-redis"]);
+
+  const pinnedIds = brief.techStack.pinnedIds;
+
+  const commitTechStack = (
+    nextPinnedIds: string[],
+    nextFilters: { performance: string; security: string; hosting: string },
+    customized = true,
+  ) => {
+    const pinnedItems = FRAMEWORKS.filter((item) => nextPinnedIds.includes(item.id)).map((item) => ({
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      performance: item.performance,
+      performanceNote: item.performanceNote,
+      security: item.security,
+      securityControls: item.securityControls,
+      primaryHosting: item.primaryHosting,
+      deliveryWeeks: item.deliveryWeeks,
+      idealFor: item.idealFor,
+      contactService: item.contactService,
+    }));
+
+    updateTechStack({
+      pinnedIds: nextPinnedIds,
+      pinnedItems,
+      filters: nextFilters,
+      customized,
+    });
+  };
 
   const hasActiveFilters =
     performanceFilter !== "All" ||
@@ -295,6 +326,38 @@ export function TechStackMatrix() {
     setSecurityFilter("All");
     setHostingFilter("All");
     setSearchQuery("");
+    commitTechStack(
+      pinnedIds,
+      { performance: "All", security: "All", hosting: "All" },
+      brief.techStack.customized,
+    );
+  };
+
+  const handlePerformanceFilter = (option: "All" | PerformanceTier) => {
+    setPerformanceFilter(option);
+    commitTechStack(
+      pinnedIds,
+      { performance: option, security: securityFilter, hosting: hostingFilter },
+      true,
+    );
+  };
+
+  const handleSecurityFilter = (option: "All" | SecurityRating) => {
+    setSecurityFilter(option);
+    commitTechStack(
+      pinnedIds,
+      { performance: performanceFilter, security: option, hosting: hostingFilter },
+      true,
+    );
+  };
+
+  const handleHostingFilter = (option: "All" | HostingOption) => {
+    setHostingFilter(option);
+    commitTechStack(
+      pinnedIds,
+      { performance: performanceFilter, security: securityFilter, hosting: option },
+      true,
+    );
   };
 
   const toggleSort = (key: SortKey) => {
@@ -307,11 +370,24 @@ export function TechStackMatrix() {
   };
 
   const togglePin = (id: string) => {
-    setPinnedIds((prev) => {
-      if (prev.includes(id)) return prev.filter((item) => item !== id);
-      if (prev.length >= 3) return [...prev.slice(1), id];
-      return [...prev, id];
-    });
+    const nextPinnedIds = pinnedIds.includes(id)
+      ? pinnedIds.filter((item) => item !== id)
+      : pinnedIds.length >= 3
+        ? [...pinnedIds.slice(1), id]
+        : [...pinnedIds, id];
+    commitTechStack(
+      nextPinnedIds,
+      { performance: performanceFilter, security: securityFilter, hosting: hostingFilter },
+      true,
+    );
+  };
+
+  const clearPins = () => {
+    commitTechStack(
+      [],
+      { performance: performanceFilter, security: securityFilter, hosting: hostingFilter },
+      true,
+    );
   };
 
   const filteredFrameworks = useMemo(() => {
@@ -446,7 +522,7 @@ export function TechStackMatrix() {
                     key={option}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setPerformanceFilter(option)}
+                    onClick={() => handlePerformanceFilter(option)}
                     className={`whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       active
                         ? "border-ink bg-ink text-paper"
@@ -473,7 +549,7 @@ export function TechStackMatrix() {
                     key={option}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setSecurityFilter(option)}
+                    onClick={() => handleSecurityFilter(option)}
                     className={`whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       active
                         ? "border-gold bg-gold text-[#ffffff] dark:text-[#070b14]"
@@ -504,7 +580,7 @@ export function TechStackMatrix() {
                     key={option}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setHostingFilter(option)}
+                    onClick={() => handleHostingFilter(option)}
                     className={`whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       active
                         ? "border-ink bg-ink text-paper"
@@ -742,7 +818,7 @@ export function TechStackMatrix() {
                 {pinnedItems.length > 0 ? (
                   <button
                     type="button"
-                    onClick={() => setPinnedIds([])}
+                    onClick={clearPins}
                     className="text-ink-muted transition-colors hover:text-ink"
                   >
                     Clear
@@ -756,10 +832,14 @@ export function TechStackMatrix() {
                   : "Use the Pin column to assemble up to 3 technologies into a project brief."}
               </p>
 
-              <div className="mt-4">
+              <div className="mt-4 space-y-2.5">
                 <Button href={stackBriefHref} className="w-full">
                   <span>Carry stack into architecture brief</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button href="/brief" variant="secondary" className="w-full">
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Export unified brief (Print / PDF)</span>
                 </Button>
               </div>
             </div>

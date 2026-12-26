@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources/statistics",
     "/resources/agency-vs-freelancer",
     "/services",
+    "/brief",
     "/trust",
   ];
 

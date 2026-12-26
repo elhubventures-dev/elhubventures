@@ -1,16 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { useCallback, useMemo } from "react";
+import { ArrowUpRight, Check, FileText, RotateCcw } from "lucide-react";
 import { useCurrency } from "@/components/layout/CurrencyProvider";
 import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
+import {
+  type BriefScopeState,
+  type BudgetBucket,
+  type ContactServiceKey,
+  type ScopePace,
+  type ScopeTier,
+  type TimelineBucket,
+  useExecutiveBrief,
+} from "@/components/layout/ExecutiveBriefProvider";
 import { Button } from "@/components/ui/Button";
 
 type CapabilityOption = {
   id: string;
   label: string;
   detail: string;
-  contactService: "web" | "mobile" | "uiux" | "cloud" | "seo" | "strategy";
+  contactService: ContactServiceKey;
   baseCost: number;
   baseWeeks: number;
 };
@@ -58,9 +67,6 @@ const CAPABILITIES: readonly CapabilityOption[] = [
   },
 ] as const;
 
-type ScopeTier = "mvp" | "growth" | "enterprise";
-type PaceOption = "standard" | "accelerated";
-
 const TIERS: readonly {
   id: ScopeTier;
   label: string;
@@ -91,109 +97,167 @@ const TIERS: readonly {
   },
 ] as const;
 
+function computeScopeSnapshot(
+  selectedIds: string[],
+  tier: ScopeTier,
+  pace: ScopePace,
+  includeRetainer: boolean,
+  customized: boolean,
+): BriefScopeState {
+  const activeCaps = CAPABILITIES.filter((cap) => selectedIds.includes(cap.id));
+  const safeCaps = activeCaps.length > 0 ? activeCaps : [CAPABILITIES[0]];
+  const tierConfig = TIERS.find((item) => item.id === tier) ?? TIERS[1];
+
+  const rawCost = safeCaps.reduce((sum, cap) => sum + cap.baseCost, 0);
+  const rawWeeks = safeCaps.reduce((sum, cap) => sum + cap.baseWeeks, 0);
+
+  const parallelFactor = safeCaps.length > 1 ? 0.78 : 1;
+  const paceCostFactor = pace === "accelerated" ? 1.18 : 1;
+  const paceWeekFactor = pace === "accelerated" ? 0.78 : 1;
+
+  const minCostUsd = Math.max(5000, rawCost * tierConfig.costMultiplier * paceCostFactor * 0.9);
+  const maxCostUsd = minCostUsd * 1.25;
+
+  const minWeeks = Math.max(
+    4,
+    Math.round(rawWeeks * parallelFactor * tierConfig.weekMultiplier * paceWeekFactor),
+  );
+  const maxWeeks = minWeeks + Math.max(2, Math.round(minWeeks * 0.25));
+
+  const recommendedModel =
+    tier === "enterprise" || safeCaps.length >= 4
+      ? "Dedicated delivery squad"
+      : safeCaps.length === 1 && safeCaps[0].id === "seo"
+        ? "Growth + SEO retainer"
+        : "Fixed-scope project";
+
+  const budgetBucket: BudgetBucket =
+    maxCostUsd < 5500
+      ? "under-5k"
+      : maxCostUsd <= 16500
+        ? "5k-15k"
+        : maxCostUsd <= 42000
+          ? "15k-40k"
+          : "40k-plus";
+
+  const timelineBucket: TimelineBucket =
+    pace === "accelerated"
+      ? "asap"
+      : maxWeeks <= 9
+        ? "1-2-months"
+        : maxWeeks <= 24
+          ? "3-6-months"
+          : "flexible";
+
+  return {
+    selectedIds: safeCaps.map((c) => c.id),
+    disciplines: safeCaps.map((c) => c.label),
+    tier,
+    tierLabel: tierConfig.label,
+    pace,
+    includeRetainer,
+    minCostUsd,
+    maxCostUsd,
+    retainerUsd: 1500,
+    minWeeks,
+    maxWeeks,
+    sprints: Math.max(2, Math.round(minWeeks / 2)),
+    recommendedModel,
+    primaryService: safeCaps[0]?.contactService ?? "web",
+    budgetBucket,
+    timelineBucket,
+    customized,
+  };
+}
+
 export function ScopeEstimator() {
   const { currency, config, formatFromUsd, formatCompactFromUsd } = useCurrency();
-  const [selectedIds, setSelectedIds] = useState<string[]>(["web", "uiux"]);
-  const [tier, setTier] = useState<ScopeTier>("growth");
-  const [pace, setPace] = useState<PaceOption>("standard");
-  const [includeRetainer, setIncludeRetainer] = useState(false);
+  const { brief, updateScope } = useExecutiveBrief();
+
+  const { selectedIds, tier, pace, includeRetainer } = brief.scope;
+
+  const commitScope = useCallback(
+    (
+      nextIds: string[],
+      nextTier: ScopeTier,
+      nextPace: ScopePace,
+      nextRetainer: boolean,
+      customized = true,
+    ) => {
+      updateScope(computeScopeSnapshot(nextIds, nextTier, nextPace, nextRetainer, customized));
+    },
+    [updateScope],
+  );
 
   const toggleCapability = (id: string) => {
-    setSelectedIds((prev) => {
-      if (prev.includes(id)) {
-        return prev.length > 1 ? prev.filter((item) => item !== id) : prev;
-      }
-      return [...prev, id];
-    });
+    const nextIds = selectedIds.includes(id)
+      ? selectedIds.length > 1
+        ? selectedIds.filter((item) => item !== id)
+        : selectedIds
+      : [...selectedIds, id];
+    commitScope(nextIds, tier, pace, includeRetainer, true);
+  };
+
+  const setTier = (nextTier: ScopeTier) => {
+    commitScope(selectedIds, nextTier, pace, includeRetainer, true);
+  };
+
+  const setPace = (nextPace: ScopePace) => {
+    commitScope(selectedIds, tier, nextPace, includeRetainer, true);
+  };
+
+  const toggleRetainer = () => {
+    commitScope(selectedIds, tier, pace, !includeRetainer, true);
   };
 
   const resetDefaults = () => {
-    setSelectedIds(["web", "uiux"]);
-    setTier("growth");
-    setPace("standard");
-    setIncludeRetainer(false);
+    commitScope(["web", "uiux"], "growth", "standard", false, false);
   };
 
   const estimate = useMemo(() => {
-    const activeCaps = CAPABILITIES.filter((cap) => selectedIds.includes(cap.id));
-    const tierConfig = TIERS.find((item) => item.id === tier) ?? TIERS[1];
-
-    const rawCost = activeCaps.reduce((sum, cap) => sum + cap.baseCost, 0);
-    const rawWeeks = activeCaps.reduce((sum, cap) => sum + cap.baseWeeks, 0);
-
-    // Parallel discipline efficiency discount when combining multiple tracks
-    const parallelFactor = activeCaps.length > 1 ? 0.78 : 1;
-    const paceCostFactor = pace === "accelerated" ? 1.18 : 1;
-    const paceWeekFactor = pace === "accelerated" ? 0.78 : 1;
-
-    const minCost = Math.max(5000, rawCost * tierConfig.costMultiplier * paceCostFactor * 0.9);
-    const maxCost = minCost * 1.25;
-
-    const minWeeks = Math.max(
-      4,
-      Math.round(rawWeeks * parallelFactor * tierConfig.weekMultiplier * paceWeekFactor)
+    const snapshot = computeScopeSnapshot(
+      selectedIds,
+      tier,
+      pace,
+      includeRetainer,
+      brief.scope.customized,
     );
-    const maxWeeks = minWeeks + Math.max(2, Math.round(minWeeks * 0.25));
-
-    const recommendedModel =
-      tier === "enterprise" || activeCaps.length >= 4
-        ? "Dedicated delivery squad"
-        : activeCaps.length === 1 && activeCaps[0].id === "seo"
-          ? "Growth + SEO retainer"
-          : "Fixed-scope project";
-
-    const budgetBucket =
-      maxCost < 5500
-        ? "under-5k"
-        : maxCost <= 16500
-          ? "5k-15k"
-          : maxCost <= 42000
-            ? "15k-40k"
-            : "40k-plus";
-
-    const timelineBucket =
-      pace === "accelerated"
-        ? "asap"
-        : maxWeeks <= 9
-          ? "1-2-months"
-          : maxWeeks <= 24
-            ? "3-6-months"
-            : "flexible";
-
-    const primaryService = activeCaps[0]?.contactService ?? "web";
-    const formattedRange = `${formatFromUsd(minCost, { rounded: true })} – ${formatFromUsd(maxCost, { rounded: true })}`;
-    const formattedRetainer = formatFromUsd(1500, { rounded: true });
+    const activeCaps = CAPABILITIES.filter((cap) => snapshot.selectedIds.includes(cap.id));
+    const formattedRange = `${formatFromUsd(snapshot.minCostUsd, { rounded: true })} – ${formatFromUsd(snapshot.maxCostUsd, { rounded: true })}`;
+    const formattedRetainer = formatFromUsd(snapshot.retainerUsd, { rounded: true });
     const scopeSummary = [
-      `Selected disciplines: ${activeCaps.map((c) => c.label).join(", ")}.`,
-      `Scope tier: ${tierConfig.label}.`,
-      `Delivery pace: ${pace === "accelerated" ? "Accelerated squad" : "Standard cadence"}.`,
-      `Estimated range (${currency}): ${formattedRange} (${minWeeks}–${maxWeeks} weeks).`,
-      includeRetainer ? `Interested in adding a post-launch Growth + SEO retainer (${formattedRetainer}+/mo).` : "",
+      `Selected disciplines: ${snapshot.disciplines.join(", ")}.`,
+      `Scope tier: ${snapshot.tierLabel}.`,
+      `Delivery pace: ${snapshot.pace === "accelerated" ? "Accelerated squad" : "Standard cadence"}.`,
+      `Estimated range (${currency}): ${formattedRange} (${snapshot.minWeeks}–${snapshot.maxWeeks} weeks).`,
+      snapshot.includeRetainer
+        ? `Interested in adding a post-launch Growth + SEO retainer (${formattedRetainer}+/mo).`
+        : "",
     ]
       .filter(Boolean)
       .join(" ");
 
     const params = new URLSearchParams({
-      service: primaryService,
-      budget: budgetBucket,
-      timeline: timelineBucket,
+      service: snapshot.primaryService,
+      budget: snapshot.budgetBucket,
+      timeline: snapshot.timelineBucket,
       brief: scopeSummary,
     });
 
     return {
       activeCaps,
-      tierLabel: tierConfig.label,
-      minCost,
-      maxCost,
+      tierLabel: snapshot.tierLabel,
+      minCost: snapshot.minCostUsd,
+      maxCost: snapshot.maxCostUsd,
       formattedRange,
       formattedRetainer,
-      minWeeks,
-      maxWeeks,
-      sprints: Math.max(2, Math.round(minWeeks / 2)),
-      recommendedModel,
+      minWeeks: snapshot.minWeeks,
+      maxWeeks: snapshot.maxWeeks,
+      sprints: snapshot.sprints,
+      recommendedModel: snapshot.recommendedModel,
       contactHref: `/contact?${params.toString()}`,
     };
-  }, [selectedIds, tier, pace, includeRetainer, currency, formatFromUsd]);
+  }, [selectedIds, tier, pace, includeRetainer, brief.scope.customized, currency, formatFromUsd]);
 
   return (
     <div className="rounded-md border border-rule bg-paper-raised">
@@ -311,7 +375,7 @@ export function ScopeEstimator() {
             <button
               type="button"
               aria-pressed={includeRetainer}
-              onClick={() => setIncludeRetainer((prev) => !prev)}
+              onClick={toggleRetainer}
               className={`mt-3 flex w-full items-center justify-between border px-4 py-2.5 text-left text-xs font-semibold transition-colors ${
                 includeRetainer
                   ? "border-gold bg-paper text-ink"
@@ -378,12 +442,16 @@ export function ScopeEstimator() {
           </dl>
         </div>
 
-        <div className="mt-8 space-y-3 border-t border-rule pt-6">
+        <div className="mt-8 space-y-2.5 border-t border-rule pt-6">
           <Button href={estimate.contactHref} className="w-full">
             <span>Carry scope into project brief</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Button>
-          <p className="text-xs leading-relaxed text-ink-muted">
+          <Button href="/brief" variant="secondary" className="w-full">
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Export unified brief (Print / PDF)</span>
+          </Button>
+          <p className="pt-1 text-xs leading-relaxed text-ink-muted">
             Figures are directional planning estimates. We confirm exact milestones in a written
             proposal within 48 hours.
           </p>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, ChevronDown, RefreshCw } from "lucide-react";
+import { CheckCircle2, ChevronDown, RefreshCw, Search } from "lucide-react";
+import { openCommandSearch } from "@/components/interactive/CommandSearch";
 import { Container } from "@/components/ui/Container";
 
 type HubTelemetry = {
@@ -194,8 +195,23 @@ export function DeploymentStatusBanner() {
             ))}
           </div>
 
-          {/* Right: Refresh & Details Controls */}
+          {/* Right: Quick Search, Refresh & Details Controls */}
           <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={openCommandSearch}
+              aria-label="Open site-wide command search (Cmd+K or Ctrl+K)"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              <Search className="h-3 w-3 text-gold" aria-hidden="true" />
+              <span className="hidden sm:inline">Search</span>
+              <span className="font-mono text-[10px] tabular-nums text-ink-muted/90">⌘K</span>
+            </button>
+
+            <span aria-hidden="true" className="text-rule-strong">
+              |
+            </span>
+
             <button
               type="button"
               onClick={() => void fetchStatus()}

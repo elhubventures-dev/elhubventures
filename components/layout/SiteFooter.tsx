@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CommandSearchTrigger } from "@/components/interactive/CommandSearchTrigger";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { CertificateButton } from "@/components/layout/CertificateButton";
 import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
@@ -72,6 +73,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/brief" className="text-ink-muted transition-colors hover:text-ink">
+                Executive Brief (PDF)
+              </Link>
+            </li>
+            <li>
               <Link href="/resources" className="text-ink-muted transition-colors hover:text-ink">
                 Insights Hub
               </Link>
@@ -124,6 +130,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} EL-HUB VENTURES. Code. Connect. Conquer.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
+            <CommandSearchTrigger />
             <CurrencyToggle />
             <ThemeToggle variant="segmented" />
           </div>

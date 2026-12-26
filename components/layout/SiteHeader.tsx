@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import { openCommandSearch } from "@/components/interactive/CommandSearch";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/Button";
@@ -182,6 +183,21 @@ export function SiteHeader() {
       {menuOpen ? (
         <div id={menuId} className="border-t border-rule bg-paper lg:hidden">
           <Container className="flex max-h-[calc(100vh-4rem)] flex-col gap-6 overflow-y-auto py-6">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                openCommandSearch();
+              }}
+              className="flex w-full items-center justify-between gap-3 rounded-sm border border-rule bg-paper-raised px-3.5 py-2.5 text-left text-xs text-ink-muted transition-colors hover:border-gold hover:text-ink"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Search className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <span>Search practices, case studies, FAQs, calculators...</span>
+              </span>
+              <span className="font-mono text-[10px] tabular-nums">⌘K</span>
+            </button>
+
             <div className="grid gap-5 sm:grid-cols-2">
               {SERVICE_GROUPS.map((group) => (
                 <div key={group.id}>

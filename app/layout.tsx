@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Outfit } from "next/font/google";
+import { CommandSearch } from "@/components/interactive/CommandSearch";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { CurrencyProvider } from "@/components/layout/CurrencyProvider";
 import { DeploymentStatusBanner } from "@/components/layout/DeploymentStatusBanner";
+import { ExecutiveBriefProvider } from "@/components/layout/ExecutiveBriefProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { WhatsAppWidget } from "@/components/layout/WhatsAppWidget";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getGlobalSearchIndex } from "@/lib/search-index";
 import { localBusinessJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -55,6 +58,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = organizationJsonLd();
+  const searchIndex = getGlobalSearchIndex();
 
   return (
     <html
@@ -69,15 +73,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <ThemeProvider>
           <CurrencyProvider>
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <SiteHeader />
-            <DeploymentStatusBanner />
-            <main id="main-content">{children}</main>
-            <SiteFooter />
-            <CookieBanner />
-            <WhatsAppWidget />
+            <ExecutiveBriefProvider>
+              <a href="#main-content" className="skip-link print:hidden">
+                Skip to main content
+              </a>
+              <div className="print:hidden">
+                <SiteHeader />
+                <DeploymentStatusBanner />
+              </div>
+              <main id="main-content">{children}</main>
+              <div className="print:hidden">
+                <SiteFooter />
+                <CookieBanner />
+                <WhatsAppWidget />
+              </div>
+              <CommandSearch items={searchIndex} />
+            </ExecutiveBriefProvider>
           </CurrencyProvider>
         </ThemeProvider>
         <JsonLd data={jsonLd} />
