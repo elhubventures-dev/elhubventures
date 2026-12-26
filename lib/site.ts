@@ -205,31 +205,74 @@ export const ENGAGEMENT_MODELS = [
   },
 ] as const;
 
-export const FAQS = [
+export type FaqCategory = "pricing" | "engagement" | "security" | "timeline";
+
+export type FaqEntry = {
+  question: string;
+  answer: string;
+  category: FaqCategory;
+};
+
+export const FAQS: readonly FaqEntry[] = [
+  {
+    question: "How is project pricing structured and which currencies do you invoice in?",
+    answer:
+      "We price engagements through transparent fixed-scope milestones, monthly dedicated delivery squads, or technical SEO retainers. You can model directional ranges in USD, NGN, GBP, or CAD using our Scope Estimator, and we confirm exact milestone pricing in a written proposal within 48 hours.",
+    category: "pricing",
+  },
+  {
+    question: "What is included in a typical MVP or Growth Platform budget?",
+    answer:
+      "Every build budget covers technical discovery, interactive Figma UI/UX specifications, full-stack production engineering, automated QA, CI/CD cloud setup, handover documentation, and a 30-day post-launch warranty.",
+    category: "pricing",
+  },
   {
     question: "What does EL-HUB VENTURES do?",
     answer:
       "We deliver end-to-end web development, mobile apps, UI/UX, cloud and DevOps, technical SEO, digital strategy, AI-enabled products, and related training — focused on measurable business outcomes.",
-  },
-  {
-    question: "Where is EL-HUB VENTURES located?",
-    answer:
-      "Headquartered in Abuja, Nigeria, with commercial hubs in Canada, the United Kingdom, and Cameroon. We collaborate remotely with clients across North America, Europe, and Africa.",
-  },
-  {
-    question: "Do you offer technical SEO and GEO-friendly site structure?",
-    answer:
-      "Yes. Our SEO practice covers audits, keyword mapping, schema markup, Core Web Vitals improvements, and content architecture designed for traditional search and AI-driven answers.",
+    category: "engagement",
   },
   {
     question: "Which engagement models do you support?",
     answer:
       "We offer fixed-scope projects, dedicated delivery teams, and growth or SEO retainers so roadmap work stays aligned with your budget and timeline.",
+    category: "engagement",
   },
   {
-    question: "How do I start a project?",
+    question: "Where is EL-HUB VENTURES located?",
     answer:
-      "Use the interactive scope calculator or contact form to share scope, timeline, and goals — or book a strategy call. We respond with a tailored proposal within 48 hours.",
+      "Headquartered in Abuja, Nigeria, with commercial hubs in Canada, the United Kingdom, and Cameroon. We collaborate remotely with clients across North America, Europe, and Africa.",
+    category: "engagement",
+  },
+  {
+    question: "Do you offer technical SEO and GEO-friendly site structure?",
+    answer:
+      "Yes. Our SEO practice covers audits, keyword mapping, schema markup, Core Web Vitals improvements, and content architecture designed for traditional search and AI-driven answers.",
+    category: "engagement",
+  },
+  {
+    question: "Who owns the source code, cloud accounts, and intellectual property?",
+    answer:
+      "You own 100% of the source code, design files, infrastructure-as-code, and cloud accounts upon milestone completion. All repositories and cloud environments are provisioned directly inside your organization's accounts with zero vendor lock-in.",
+    category: "security",
+  },
+  {
+    question: "Do you sign mutual NDAs and support NDPR, GDPR, and PIPEDA compliance?",
+    answer:
+      "Yes. We execute a mutual NDA prior to discovery or code review, build to OWASP ASVS security baselines, and pin databases and backups to region-compliant cloud zones for NDPR/NDPA, UK & EU GDPR, and PIPEDA.",
+    category: "security",
+  },
+  {
+    question: "How do I start a project and how quickly can we kick off?",
+    answer:
+      "Use the interactive Scope Estimator, Executive Brief Exporter, or contact form to share your goals — or book a discovery call directly via Calendly. We deliver a scoped architecture proposal within 48 hours and typically kick off sprints within 5–7 business days of sign-off.",
+    category: "timeline",
+  },
+  {
+    question: "How long does a typical web, mobile, or cloud delivery take?",
+    answer:
+      "Focused MVPs typically ship in 6–10 weeks, Growth Platforms in 10–16 weeks, and cloud or technical SEO programs run in continuous 2-week sprints with live stakeholder demos every Friday.",
+    category: "timeline",
   },
 ] as const;
 
