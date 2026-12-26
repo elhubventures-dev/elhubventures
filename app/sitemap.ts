@@ -4,7 +4,7 @@ import { getLivePosts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastMod = new Date("2026-08-16");
+  const lastMod = new Date("2026-12-26");
   const staticRoutes = [
     "",
     "/contact",
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const insightEntries = getLivePosts().map((post) => ({
     url: `${SITE_URL}/insights/${post.slug}`,
-    lastModified: new Date(post.publishDate),
+    lastModified: new Date(post.modifiedDate),
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));

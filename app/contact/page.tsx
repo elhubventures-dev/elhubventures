@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SITE_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -111,8 +111,16 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
       <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
+      <JsonLd
+        data={webPageJsonLd({
+          name: "Contact | EL-HUB VENTURES",
+          description:
+            "Get in touch with EL-HUB VENTURES for your next web, mobile, or cloud project. Nigeria HQ plus Canada, UK, and Cameroon hubs.",
+          path: "/contact",
+          type: "ContactPage",
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>
   );

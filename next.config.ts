@@ -2,7 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   outputFileTracingIncludes: {
+    "/**/*": ["./content_calendar.csv"],
     "/resources": ["./insights/**/*.md", "./content_calendar.csv"],
     "/resources/glossary": ["./content/serviceSeo.ts"],
     "/insights/[slug]": ["./insights/**/*.md", "./content_calendar.csv"],

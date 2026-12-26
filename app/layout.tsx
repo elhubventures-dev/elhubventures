@@ -41,7 +41,11 @@ export const metadata: Metadata = {
     path: "/",
   }),
   metadataBase: new URL("https://www.elhubventures.com"),
-  icons: { icon: "/assets/images/favicon.png" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/assets/images/favicon.png",
+    apple: "/assets/images/favicon.png",
+  },
 };
 
 const themeInitScript = `

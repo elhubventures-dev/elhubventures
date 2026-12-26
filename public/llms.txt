@@ -1,34 +1,51 @@
 # EL-HUB VENTURES
-> Web and mobile app development, technical SEO, and digital strategy for founders and growth teams in Nigeria, North America, the UK, and globally.
+> Web and mobile app development, cloud infrastructure, technical SEO, and GEO engineering for founders and growth teams in Nigeria, Canada, the UK, Cameroon, and globally.
 
-EL-HUB VENTURES is a digital engineering and growth partner helping operators ship scalable web apps, mobile products, cloud infrastructure, and measurable SEO programs.
+EL-HUB VENTURES is a digital engineering and technical SEO partner headquartered in Abuja, Nigeria (`12 Garba A Idris St, Kado, Abuja 900108`), with commercial hubs in Ontario (Canada), Birmingham (United Kingdom), and Limbe (Cameroon). Every engagement ships with 100% client IP ownership, mutual NDA turnaround under 24 hours, and documented handover.
 
-## Key Pages
-- / — Homepage: services, selected work, process, and latest insights
-- /services — Full services catalog (web, mobile, UI/UX, cloud, SEO, AI, e-commerce, training)
-- /services/web-development — Custom web development and web applications
-- /services/mobile-app-development — iOS, Android, and cross-platform mobile apps
-- /services/seo-services — Technical SEO, on-page SEO, GEO, and growth retainers
-- /case-studies — Delivery examples (labelled; not client testimonials)
-- /about — Team, hubs, process, engagement models, and FAQ
-- /resources — Insights hub (technical articles and guides)
-- /resources/glossary — Term definitions for product, cloud, and SEO
-- /resources/faq — Compiled FAQ hub with FAQPage schema
-- /resources/react-vs-flutter — React Native vs Flutter for MVPs
-- /resources/statistics — How to read ITU, World Bank, and NBS ICT figures
-- /resources/agency-vs-freelancer — When to hire a firm vs a freelancer
-- /contact — Offices (Nigeria HQ, Canada, UK, Cameroon), phone, email, and project inquiry form
+## Core Pages
+- https://www.elhubventures.com/ — Homepage: practices, interactive Scope Estimator, Tech Stack Matrix, engagement models, delivery examples, and latest insights
+- https://www.elhubventures.com/services — Full catalog of all 9 engineering, design, growth, and platform practices plus interactive Tech Stack Matrix and Scope Estimator
+- https://www.elhubventures.com/case-studies — Labelled delivery examples (architecture snapshots, not client testimonials) and interactive Client Delivery Portal preview
+- https://www.elhubventures.com/about — Delivery cadence, leadership profiles, transparent engagement models, regional hubs, and verified Nigerian CAC registration
+- https://www.elhubventures.com/trust — Security, IP & Compliance Trust Center (100% client IP ownership, mutual NDA workflow, OWASP ASVS L2 hardening, NDPR / GDPR / PIPEDA alignment)
+- https://www.elhubventures.com/brief — Unified Executive Brief Exporter (Print / PDF summary combining Scope Estimator, Tech Stack Matrix, and SEO Growth Calculator selections)
+- https://www.elhubventures.com/contact — Regional hubs (Nigeria HQ, Canada, UK, Cameroon), direct email, project brief form, and inline Calendly discovery scheduler
 
-## Primary Topics
-- Web development (React, Next.js, Node.js)
-- Mobile app development (Flutter, React Native, native)
-- UI/UX design and design systems
-- Technical SEO and generative-engine-friendly content structure
-- Cloud architecture and DevOps (AWS, CI/CD, containers)
-- Digital transformation and product strategy
-- E-commerce and multi-tenant SaaS
-- AI and data-driven product features
+## Service Practices
+- https://www.elhubventures.com/services/web-development — Full-stack web apps (React, Next.js, Node.js, PostgreSQL) and PWAs
+- https://www.elhubventures.com/services/mobile-app-development — Native iOS (Swift), Android (Kotlin), and cross-platform (Flutter, React Native) apps
+- https://www.elhubventures.com/services/ecommerce-saas — Custom storefronts, multi-currency checkout, and multi-tenant SaaS platforms
+- https://www.elhubventures.com/services/ai-data-solutions — Context-aware AI assistants, predictive analytics, and executive dashboards
+- https://www.elhubventures.com/services/ui-ux-design — User research, information architecture, prototypes, and Figma design systems
+- https://www.elhubventures.com/services/seo-services — Technical SEO, schema markup, GEO content architecture, and 12-month SEO Growth Calculator
+- https://www.elhubventures.com/services/digital-strategy — Phased technology roadmaps, legacy modernization, and workflow automation
+- https://www.elhubventures.com/services/training-consulting — Engineering enablement, executive advisory, and technical workshops
+- https://www.elhubventures.com/services/cloud-devops — AWS/Azure/GCP architecture, Docker, Kubernetes, Terraform IaC, and CI/CD pipelines
 
-## Contact
+## Technical Guides & Reference Hubs
+- https://www.elhubventures.com/resources — Insights hub featuring technical engineering and SEO articles
+- https://www.elhubventures.com/resources/glossary — Standardized definitions for web, cloud, mobile, and SEO terminology
+- https://www.elhubventures.com/resources/faq — Categorized FAQ hub covering Pricing, Engagement, Security, and Timeline
+- https://www.elhubventures.com/resources/react-vs-flutter — Technical comparison of React Native vs Flutter for production MVPs
+- https://www.elhubventures.com/resources/statistics — Guidance on interpreting ITU, World Bank, and NBS ICT figures
+- https://www.elhubventures.com/resources/agency-vs-freelancer — Decision framework for hiring an engineering firm vs a freelancer
+
+## Interactive Decision Tools
+- Scope Estimator (https://www.elhubventures.com/services) — Multi-currency (USD, NGN, GBP, CAD) indicative budget & timeline planner
+- Technology Stack Matrix (https://www.elhubventures.com/services#tech-stack-matrix) — Framework comparison by latency, compliance posture, and hosting topology
+- 12-Month SEO Growth Calculator (https://www.elhubventures.com/services/seo-services#seo-calculator) — Organic traffic & pipeline projection model
+- Client Delivery Portal Preview (https://www.elhubventures.com/case-studies#client-portal) — Live sprint governance, QA gate, and SLA walkthrough
+- Unified Executive Brief Exporter (https://www.elhubventures.com/brief) — Printable A4 executive summary of all configured scope selections
+
+## Verified Contact & Regional Hubs
 - Website: https://www.elhubventures.com
-- General inquiries: contact@elhubventures.com
+- Central Desk Email: contact@elhubventures.com
+- Nigeria HQ: 12 Garba A Idris St, Kado, Abuja 900108, Federal Capital Territory, Nigeria | +234 913 937 0513 | ng@elhubventures.com | Mon–Fri 09:00–18:00 WAT
+- Canada Hub (Ontario): cad@elhubventures.com
+- United Kingdom Hub (Birmingham): uk@elhubventures.com
+- Cameroon Hub (Limbe): cmr@elhubventures.com | +237 6 96 54 18 45
+
+## Editorial Note
+- Delivery examples on /case-studies are labelled architectural scenarios rather than attributed client testimonials.
+- Pricing estimates in interactive calculators are indicative planning ranges; binding proposals are issued in writing within 48 hours of discovery.

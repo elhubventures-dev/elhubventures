@@ -10,7 +10,8 @@ import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { CASE_STUDIES } from "@/content/case-studies";
+import { breadcrumbJsonLd, collectionItemListJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Case Studies",
@@ -81,6 +82,19 @@ export default function CaseStudiesPage() {
       </section>
 
       <CtaBand />
+      <JsonLd
+        data={collectionItemListJsonLd({
+          name: "Case Studies & Delivery Examples | EL-HUB VENTURES",
+          description:
+            "Delivery examples across web apps, mobile, commerce, and SEO-led growth — metrics-focused snapshots from EL-HUB VENTURES.",
+          path: "/case-studies",
+          items: CASE_STUDIES.map((study) => ({
+            name: `${study.brand} — ${study.title}`,
+            url: `/case-studies#${study.slug}`,
+            description: study.architectureSummary,
+          })),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>
   );

@@ -4,6 +4,53 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { GA_MEASUREMENT_ID } from "@/lib/site";
 
+const AI_REFERRER_ENGINES: { match: RegExp; engine: string }[] = [
+  { match: /(^|\.)(chatgpt\.com|chat\.openai\.com)$/i, engine: "chatgpt" },
+  { match: /(^|\.)perplexity\.ai$/i, engine: "perplexity" },
+  { match: /(^|\.)gemini\.google\.com$/i, engine: "gemini" },
+  { match: /(^|\.)copilot\.microsoft\.com$/i, engine: "copilot" },
+  { match: /(^|\.)claude\.ai$/i, engine: "claude" },
+  { match: /(^|\.)you\.com$/i, engine: "you_com" },
+  { match: /(^|\.)phind\.com$/i, engine: "phind" },
+  { match: /(^|\.)meta\.ai$/i, engine: "meta_ai" },
+  { match: /(^|\.)grok\.com$/i, engine: "grok" },
+];
+
+function detectAiReferral(): { engine: string; host: string } | null {
+  try {
+    if (document.referrer) {
+      const refUrl = new URL(document.referrer);
+      const host = refUrl.hostname.toLowerCase();
+      for (const entry of AI_REFERRER_ENGINES) {
+        if (entry.match.test(host)) {
+          return { engine: entry.engine, host };
+        }
+      }
+    }
+    const utmSource = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase();
+    if (utmSource) {
+      if (utmSource.includes("chatgpt") || utmSource === "openai") {
+        return { engine: "chatgpt", host: utmSource };
+      }
+      if (utmSource.includes("perplexity")) {
+        return { engine: "perplexity", host: utmSource };
+      }
+      if (utmSource.includes("claude")) {
+        return { engine: "claude", host: utmSource };
+      }
+      if (utmSource.includes("gemini")) {
+        return { engine: "gemini", host: utmSource };
+      }
+      if (utmSource.includes("copilot")) {
+        return { engine: "copilot", host: utmSource };
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function loadGoogleAnalytics() {
   if (document.getElementById("ga4-script") || !GA_MEASUREMENT_ID) return;
   window.dataLayer = window.dataLayer || [];
@@ -13,6 +60,19 @@ function loadGoogleAnalytics() {
   window.gtag = gtag;
   gtag("js", new Date());
   gtag("config", GA_MEASUREMENT_ID);
+
+  // Track AI search/answer engine referrals once per session (strictly post-consent)
+  const aiRef = detectAiReferral();
+  if (aiRef && !window.sessionStorage.getItem("elhub_ai_ref_tracked")) {
+    window.sessionStorage.setItem("elhub_ai_ref_tracked", aiRef.engine);
+    gtag("set", "user_properties", { ai_referral_source: aiRef.engine });
+    gtag("event", "ai_referral_session", {
+      ai_engine: aiRef.engine,
+      referrer_host: aiRef.host,
+      landing_path: window.location.pathname,
+    });
+  }
+
   const script = document.createElement("script");
   script.id = "ga4-script";
   script.async = true;

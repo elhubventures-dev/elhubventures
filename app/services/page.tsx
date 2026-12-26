@@ -11,7 +11,8 @@ import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SERVICES } from "@/content/services";
+import { breadcrumbJsonLd, collectionItemListJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Digital Services",
@@ -82,6 +83,19 @@ export default function ServicesIndexPage() {
       </section>
 
       <CtaBand />
+      <JsonLd
+        data={collectionItemListJsonLd({
+          name: "Digital Services | EL-HUB VENTURES",
+          description:
+            "Explore EL-HUB VENTURES services: web development, mobile apps, UI/UX, SEO, cloud and DevOps, AI, e-commerce, SaaS, and corporate training.",
+          path: "/services",
+          items: SERVICES.map((service) => ({
+            name: service.title,
+            url: `/services/${service.slug}`,
+            description: service.summary,
+          })),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>
   );

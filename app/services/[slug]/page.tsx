@@ -19,7 +19,8 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
   pageMetadata,
-  professionalServiceJsonLd,
+  serviceJsonLd,
+  webPageJsonLd,
 } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -182,10 +183,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         title={`Ready to brief ${service.shortTitle.toLowerCase()} work?`}
         description="Share the problem, timeline, and constraints. We return a scoped proposal within 48 hours."
       />
+      <JsonLd
+        data={webPageJsonLd({
+          name: `${service.title} | EL-HUB VENTURES`,
+          description: service.seoDescription,
+          path: `/services/${service.slug}`,
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd
-        data={professionalServiceJsonLd({
+        data={serviceJsonLd({
           name: service.title,
+          serviceType: service.title,
           description: service.seoDescription,
           path: `/services/${service.slug}`,
         })}

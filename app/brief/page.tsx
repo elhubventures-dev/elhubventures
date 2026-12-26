@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ExecutiveBriefExporter } from "@/components/interactive/ExecutiveBriefExporter";
+import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, webApplicationJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Executive Brief Exporter (Print / PDF)",
@@ -29,6 +30,11 @@ export default function ExecutiveBriefPage() {
           title="One printable dossier for stakeholders and discovery calls."
           pullQuote="Every adjustment you make in our Scope Estimator, Tech Stack Matrix, and SEO Growth Calculator syncs here automatically. Personalize the masthead, export to Print / PDF, or attach directly to a discovery call."
         />
+        <AnswerCapsule>
+          The EL-HUB VENTURES Executive Brief Exporter consolidates multi-currency Scope Estimator budgets,
+          pinned Tech Stack Matrix frameworks, and 12-month SEO growth projections into a single printable A4 PDF
+          summary for engineering leadership and procurement teams.
+        </AnswerCapsule>
       </div>
 
       <section className="py-14 sm:py-20 print:py-0">
@@ -44,6 +50,14 @@ export default function ExecutiveBriefPage() {
         />
       </div>
 
+      <JsonLd
+        data={webApplicationJsonLd({
+          name: "Executive Brief Exporter — EL-HUB VENTURES",
+          description:
+            "Combine your Scope Estimator budget, pinned Tech Stack Matrix architecture, and 12-month SEO growth targets into one clean, printable executive PDF brief.",
+          path: "/brief",
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
     </>
   );

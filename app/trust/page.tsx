@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Security, IP & Compliance Trust Center",
@@ -264,6 +264,14 @@ export default function TrustCenterPage() {
       <CtaBand
         title="Need a mutual NDA or vendor security questionnaire completed?"
         description="Send your procurement checklist or NDA draft. Our leadership and cloud security principals respond within one business day."
+      />
+      <JsonLd
+        data={webPageJsonLd({
+          name: "Security, IP & Compliance Trust Center | EL-HUB VENTURES",
+          description:
+            "Explore EL-HUB VENTURES engineering security controls, 100% client IP ownership, mutual NDA workflows, OWASP cloud hardening, and NDPR, GDPR, and PIPEDA compliance.",
+          path: "/trust",
+        })}
       />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd data={faqJsonLd(TRUST_FAQS)} />

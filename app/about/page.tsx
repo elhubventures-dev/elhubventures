@@ -15,7 +15,13 @@ import { FaqList } from "@/components/ui/FaqList";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata, personGraphJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+  personGraphJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
 import { EngagementModelsGrid } from "@/components/interactive/EngagementModelsGrid";
 import { FAQS, TEAM } from "@/lib/site";
 
@@ -168,11 +174,18 @@ export default function AboutPage() {
       </section>
 
       <CtaBand />
+      <JsonLd
+        data={webPageJsonLd({
+          name: "About | EL-HUB VENTURES",
+          description:
+            "EL-HUB VENTURES is a web and mobile engineering partner at 12 Garba A Idris St, Kado, Abuja, with hubs in Canada, the UK, and Cameroon.",
+          path: "/about",
+          type: "AboutPage",
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd data={faqJsonLd(FAQS)} />
-      {personGraphJsonLd().map((person) => (
-        <JsonLd key={person.name as string} data={person} />
-      ))}
+      <JsonLd data={personGraphJsonLd()} />
     </>
   );
 }

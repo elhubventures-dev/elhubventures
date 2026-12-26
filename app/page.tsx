@@ -23,7 +23,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { getFeaturedServices } from "@/content/services";
 import { getLatestPosts } from "@/lib/posts";
-import { faqJsonLd } from "@/lib/seo";
+import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
 import {
   FAQS,
   PARTNER_BADGES,
@@ -498,6 +498,14 @@ export default function HomePage() {
       <CtaBand
         title="Get a scoped architecture proposal in 48 hours."
         description="Share your goals, timeline, and constraints. We respond with a clear technical roadmap and transparent commercial terms."
+      />
+      <JsonLd
+        data={webPageJsonLd({
+          name: "EL-HUB VENTURES | Web & Mobile Engineering Firm",
+          description:
+            "EL-HUB VENTURES designs, ships, and scales production web apps, mobile products, cloud systems, and technical SEO for teams in Nigeria, Canada, the UK, Cameroon, and globally.",
+          path: "/",
+        })}
       />
       <JsonLd data={faqJsonLd(FAQS)} />
     </>

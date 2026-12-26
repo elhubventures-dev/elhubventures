@@ -6,7 +6,10 @@ export type InsightPost = {
   topic: string;
   slug: string;
   publishDate: string;
+  modifiedDate: string;
   keyword: string;
+  wordCount: number;
+  readingMinutes: number;
 };
 
 function calendarPath() {
@@ -38,6 +41,33 @@ function parseCsvLine(line: string): string[] {
   return cells;
 }
 
+function readPostFileStats(slug: string, publishDate: string) {
+  const mdPath = path.join(insightsDir(), `${slug}.md`);
+  if (!fs.existsSync(mdPath)) {
+    return {
+      modifiedDate: publishDate,
+      wordCount: 0,
+      readingMinutes: 1,
+    };
+  }
+
+  const stat = fs.statSync(mdPath);
+  const pubTime = new Date(publishDate).getTime();
+  const mtimeDate = stat.mtime.getTime() > pubTime ? stat.mtime : new Date(publishDate);
+  const modifiedDate = mtimeDate.toISOString().slice(0, 10);
+
+  const raw = fs.readFileSync(mdPath, "utf8");
+  const plainText = raw
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[#>*_`[\]()\-|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const wordCount = plainText ? plainText.split(" ").length : 0;
+  const readingMinutes = Math.max(1, Math.round(wordCount / 220));
+
+  return { modifiedDate, wordCount, readingMinutes };
+}
+
 export function getLivePosts(): InsightPost[] {
   const csvPath = calendarPath();
   if (!fs.existsSync(csvPath)) return [];
@@ -55,11 +85,20 @@ export function getLivePosts(): InsightPost[] {
     const postDate = new Date(publishDate);
     postDate.setHours(0, 0, 0, 0);
     if (postDate.getTime() <= today.getTime()) {
+      const cleanSlug = slug.trim();
+      const cleanPublishDate = publishDate.trim();
+      const { modifiedDate, wordCount, readingMinutes } = readPostFileStats(
+        cleanSlug,
+        cleanPublishDate
+      );
       posts.push({
         topic: topic.trim(),
-        slug: slug.trim(),
-        publishDate: publishDate.trim(),
+        slug: cleanSlug,
+        publishDate: cleanPublishDate,
+        modifiedDate,
         keyword: (keyword || "").trim(),
+        wordCount,
+        readingMinutes,
       });
     }
   }
