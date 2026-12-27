@@ -23,14 +23,14 @@
 
 ## 2. Root-Cause Findings & Technical Fixes Executed
 
-### A. Apex (`elhubventures.com`) vs. `www` (`www.elhubventures.com`) Canonical Split — FIXED
+### A. Apex (`elhubventures.com`) vs. `www` (`www.elhubventures.com`) Canonical Split — ACTION IN VERCEL DOMAINS
 - **Evidence**: Google indexed both apex and `www` versions across 12+ URLs, splitting impressions and link equity:
   - `/` (`www`: 1,303 imp / 22 clicks vs. apex: 421 imp / 10 clicks)
   - `/insights/aws-cloud-devops-consulting-uk` (apex: 199 imp vs. `www`: 10 imp)
   - `/insights/serverless-devops-uk` (apex: 138 imp vs. `www`: 32 imp)
   - `/services` (`www`: 40 imp vs. apex: 33 imp)
   - `/services/ai-data-solutions` (apex: 21 imp vs. `www`: 10 imp)
-- **Fix Applied**: Added permanent `301` host redirect (`elhubventures.com/*` -> `https://www.elhubventures.com/*`) in both `vercel.json` (CDN edge) and `next.config.ts`.
+- **Fix**: Keep host redirects out of `vercel.json`/`next.config.ts` (to avoid `ERR_TOO_MANY_REDIRECTS` loops with Vercel Domain settings). Instead, in **Vercel Project Settings → Domains**, set `www.elhubventures.com` as the Primary Domain and redirect `elhubventures.com` (`301`) → `www.elhubventures.com`.
 
 ### B. Zero-Click Striking-Distance Commercial Pages — OPTIMIZED
 1. **`/services/mobile-app-development` (797 combined imp, 0 clicks, avg pos 18.3)**

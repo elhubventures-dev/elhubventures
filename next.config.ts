@@ -16,12 +16,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "elhubventures.com" }],
-        destination: "https://www.elhubventures.com/:path*",
-        permanent: true,
-      },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/contact.html", destination: "/contact", permanent: true },
       { source: "/case-studies.html", destination: "/case-studies", permanent: true },
