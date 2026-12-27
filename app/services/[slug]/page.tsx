@@ -8,6 +8,7 @@ import { SeoGrowthCalculator } from "@/components/interactive/SeoGrowthCalculato
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
@@ -179,6 +180,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       ) : null}
 
+      <TopicMeshSection path={`/services/${service.slug}`} surface="paper" />
       <CtaBand
         title={`Ready to brief ${service.shortTitle.toLowerCase()} work?`}
         description="Share the problem, timeline, and constraints. We return a scoped proposal within 48 hours."

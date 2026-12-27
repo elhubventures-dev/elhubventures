@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
@@ -126,6 +127,11 @@ export default function AgencyVsFreelancerPage() {
           </div>
         </Container>
       </section>
+      <TopicMeshSection
+        path="/resources/agency-vs-freelancer"
+        excludeInternalTargets={["/about", "/contact"]}
+        surface="raised"
+      />
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd data={faqJsonLd(FAQS)} />

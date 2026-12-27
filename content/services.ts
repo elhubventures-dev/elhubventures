@@ -49,9 +49,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["React", "Next.js", "Node.js"],
     image: "/assets/images/services/web-development.png",
-    seoTitle: "Web Development Agency Nigeria & USA",
+    seoTitle: "Custom Web Development Agency — Nigeria, USA, UK & Canada",
     seoDescription:
-      "Custom websites and web applications for teams in Nigeria, the USA, and Canada — built on scalable frontend architectures.",
+      "Full-stack React, Next.js, and Node.js web application development for Nigeria, USA, UK, and Canada teams. Fast Core Web Vitals, 100% client IP ownership, and 48h proposals.",
   },
   {
     slug: "mobile-app-development",
@@ -78,9 +78,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["Flutter", "React Native", "Swift"],
     image: "/assets/images/services/mobile-app-development.png",
-    seoTitle: "Custom Mobile App Development USA & Canada",
+    seoTitle: "Custom Mobile App Development Company — USA, Canada & Global",
     seoDescription:
-      "Native and cross-platform mobile applications for iOS and Android, delivered for teams in the USA, Canada, and Nigeria.",
+      "Custom iOS, Android, Flutter, and React Native mobile app development for USA, Canada, and Nigeria teams. 100% client IP ownership, App Store launch, and a scoped proposal in 48 hours.",
   },
   {
     slug: "ecommerce-saas",
@@ -106,9 +106,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["Next.js", "Stripe", "SaaS"],
     image: "/assets/images/services/ecommerce-saas.png",
-    seoTitle: "E-Commerce & SaaS Platform Development",
+    seoTitle: "Custom SaaS Developers & E-Commerce Engineering — USA & Nigeria",
     seoDescription:
-      "Custom e-commerce and multi-tenant SaaS platforms for teams in Nigeria and the USA.",
+      "Multi-tenant SaaS architecture, Stripe subscription billing, and custom Next.js storefronts built for USA, Canadian, and Nigerian operators with 100% source code ownership.",
   },
   {
     slug: "ai-data-solutions",
@@ -162,9 +162,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["Figma", "Prototyping", "Design systems"],
     image: "/assets/images/services/ui-ux-design.png",
-    seoTitle: "UX/UI Design Services Nigeria, USA & Cameroon",
+    seoTitle: "UI/UX Design & Redesign Services — USA, UK, Nigeria & Cameroon",
     seoDescription:
-      "User research, UX architecture, and UI design systems for startups and operators across Nigeria, the USA, and Cameroon.",
+      "Conversion-focused UI/UX design, product UX redesign, user research, and Figma design systems for startups and enterprises across the USA, UK, Nigeria, and Cameroon.",
   },
   {
     slug: "seo-services",
@@ -190,9 +190,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["Technical SEO", "On-page", "Schema"],
     image: "/assets/images/services/seo-services.png",
-    seoTitle: "SEO & Sales Funnel Services Nigeria, USA & UK",
+    seoTitle: "Technical SEO, Local SEO & GEO Services — Nigeria, UK & USA",
     seoDescription:
-      "Technical SEO, keyword mapping, and conversion-focused content structure for teams in Nigeria, the USA, and the UK.",
+      "Technical SEO, local SEO in Abuja, schema architecture, and Generative Engine Optimization retainers built to convert high-intent organic traffic into qualified pipeline.",
   },
   {
     slug: "digital-strategy",
@@ -274,9 +274,9 @@ export const SERVICES: Service[] = [
     ],
     tags: ["AWS", "Docker", "Kubernetes"],
     image: "/assets/images/services/cloud-devops.png",
-    seoTitle: "Cloud & DevOps Solutions UK & Canada",
+    seoTitle: "AWS DevOps Consulting & Cloud Architecture — UK, Canada & Global",
     seoDescription:
-      "Cloud architecture, containerization, and DevOps automation for teams in the UK, Canada, and Nigeria.",
+      "AWS DevOps consulting, Kubernetes, Terraform IaC, and CI/CD automation for UK, Canadian, and Nigerian teams. Improve cloud ROI with documented rollback paths.",
   },
 ];
 

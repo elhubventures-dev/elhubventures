@@ -35,9 +35,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "EL-HUB VENTURES | Web & Mobile Engineering Firm",
+    title: "EL-HUB VENTURES | Custom Mobile App, Web & AWS Cloud Engineering",
     description:
-      "EL-HUB VENTURES designs, ships, and scales production web apps, mobile products, cloud systems, and technical SEO for teams in Nigeria, Canada, the UK, Cameroon, and globally.",
+      "EL-HUB VENTURES is a custom software engineering firm (not a coworking space) delivering mobile apps, Next.js web platforms, AWS DevOps, and technical SEO for USA, UK, Canada, and Nigeria teams — 100% IP ownership and 48h scoped proposals.",
     path: "/",
   }),
   metadataBase: new URL("https://www.elhubventures.com"),

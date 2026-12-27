@@ -5,8 +5,12 @@
   "description": "EL-HUB VENTURES marketing site",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-links.mjs",
     "build": "next build",
     "start": "next start",
+    "links:build": "node scripts/build-links.mjs",
+    "links:check": "node scripts/check-links.mjs",
+    "links:verify-outbound": "node scripts/check-links.mjs --verify-outbound",
     "seo:audit": "node scripts/seo-audit.js",
     "seo:ping": "node scripts/ping-sitemap.mjs"
   },

@@ -3,6 +3,7 @@ import { ExecutiveBriefExporter } from "@/components/interactive/ExecutiveBriefE
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
@@ -44,6 +45,7 @@ export default function ExecutiveBriefPage() {
       </section>
 
       <div className="print:hidden">
+        <TopicMeshSection path="/brief" surface="raised" />
         <CtaBand
           title="Ready to turn this brief into a fixed milestone plan?"
           description="Attach your unified brief to a discovery call and our engineering leads will return a written architecture roadmap within 48 hours."

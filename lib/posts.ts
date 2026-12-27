@@ -86,6 +86,8 @@ export function getLivePosts(): InsightPost[] {
     postDate.setHours(0, 0, 0, 0);
     if (postDate.getTime() <= today.getTime()) {
       const cleanSlug = slug.trim();
+      const mdPath = path.join(insightsDir(), `${cleanSlug}.md`);
+      if (!fs.existsSync(mdPath)) continue;
       const cleanPublishDate = publishDate.trim();
       const { modifiedDate, wordCount, readingMinutes } = readPostFileStats(
         cleanSlug,

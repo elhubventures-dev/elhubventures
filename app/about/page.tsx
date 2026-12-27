@@ -9,6 +9,7 @@ import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
@@ -173,6 +174,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <TopicMeshSection path="/about" surface="paper" />
       <CtaBand />
       <JsonLd
         data={webPageJsonLd({

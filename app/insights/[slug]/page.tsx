@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
+import { enhanceMarkdownHtml } from "@/lib/link-engine";
 import { getPost, getPostHtml } from "@/lib/posts";
 import { articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
@@ -40,8 +41,11 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
   const post = getPost(slug);
   if (!post) notFound();
 
-  const html = await getPostHtml(slug);
-  if (!html) notFound();
+  const rawHtml = await getPostHtml(slug);
+  if (!rawHtml) notFound();
+
+  const currentPath = `/insights/${post.slug}`;
+  const { html, alreadyLinkedTargets } = enhanceMarkdownHtml(rawHtml, currentPath);
 
   const publishedISO = new Date(post.publishDate).toISOString().split("T")[0];
   const modifiedISO = new Date(post.modifiedDate).toISOString().split("T")[0];
@@ -56,7 +60,7 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
   const articleLd = articleJsonLd({
     headline: post.topic,
     description,
-    path: `/insights/${post.slug}`,
+    path: currentPath,
     datePublished: publishedISO,
     dateModified: modifiedISO,
     keywords: post.keyword,
@@ -66,7 +70,7 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Insights", href: "/resources" },
-    { name: post.topic, href: `/insights/${post.slug}` },
+    { name: post.topic, href: currentPath },
   ];
 
   const hasUpdatedDate = modifiedISO !== publishedISO;
@@ -106,47 +110,16 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
           </div>
 
           <div className="prose-insight" dangerouslySetInnerHTML={{ __html: html }} />
-          <aside className="mt-16 max-w-[44rem] border-y border-rule py-8">
-            <p className="text-xs font-semibold tracking-[0.1em] text-gold">Continue Exploring</p>
-            <h2 className="mt-2 font-display text-2xl font-medium text-ink">Related resources</h2>
-            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-muted">
-              <li>
-                <Link href="/case-studies" className="inline-flex items-center gap-1 text-ink hover:text-gold">
-                  <span>Delivery examples</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="inline-flex items-center gap-1 text-ink hover:text-gold">
-                  <span>Practices</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/trust" className="inline-flex items-center gap-1 text-ink hover:text-gold">
-                  <span>Security &amp; IP Trust Center</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/brief" className="inline-flex items-center gap-1 text-ink hover:text-gold">
-                  <span>Executive Brief Exporter</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/resources" className="inline-flex items-center gap-1 text-ink hover:text-gold">
-                  <span>Insights hub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-            </ul>
-            <div className="mt-6">
-              <Button href="/contact">Start a project</Button>
-            </div>
-          </aside>
+          <div className="mt-14 max-w-[44rem] border-t border-rule pt-8">
+            <Button href="/contact">Start a project</Button>
+          </div>
         </Container>
       </article>
+      <TopicMeshSection
+        path={currentPath}
+        excludeInternalTargets={[...alreadyLinkedTargets, "/about", "/contact"]}
+        surface="raised"
+      />
       <CtaBand />
       <JsonLd data={articleLd} />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />

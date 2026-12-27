@@ -13,6 +13,7 @@ import { TestimonialReviewModal } from "@/components/interactive/TestimonialRevi
 import { CertificateButton } from "@/components/layout/CertificateButton";
 import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -495,6 +496,7 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <TopicMeshSection path="/" surface="raised" />
       <CtaBand
         title="Get a scoped architecture proposal in 48 hours."
         description="Share your goals, timeline, and constraints. We respond with a clear technical roadmap and transparent commercial terms."

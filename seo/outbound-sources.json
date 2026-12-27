@@ -1,0 +1,356 @@
+{
+  "updatedAt": "2026-12-26T23:58:00Z",
+  "policy": "Every indexable content page receives 2 to 3 contextual outbound links from this vetted non-competitor registry. Anchor text is descriptive and natural and never reuses internal target keywords.",
+  "sources": [
+    {
+      "id": "webdev-vitals",
+      "url": "https://web.dev/articles/vitals",
+      "domain": "web.dev",
+      "publisher": "Google web.dev",
+      "topics": ["web", "seo", "performance", "home", "case-studies", "glossary", "strategy"],
+      "anchors": [
+        "Google’s Core Web Vitals field metric guidelines",
+        "web.dev Core Web Vitals performance thresholds",
+        "official LCP, INP, and CLS measurement criteria"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "gsc-seo-starter",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "domain": "developers.google.com",
+      "publisher": "Google Search Central",
+      "topics": ["seo", "resources", "glossary", "faq", "home"],
+      "anchors": [
+        "Google Search Central’s official SEO starter documentation",
+        "Google Search indexing and crawlability fundamentals",
+        "Google’s documentation on search-friendly site structure"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "schema-gs",
+      "url": "https://schema.org/docs/gs.html",
+      "domain": "schema.org",
+      "publisher": "Schema.org",
+      "topics": ["seo", "glossary", "resources", "web"],
+      "anchors": [
+        "Schema.org structured data vocabulary documentation",
+        "official Schema.org JSON-LD specification guide",
+        "Schema.org entity markup standards"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "owasp-asvs",
+      "url": "https://asvs.owasp.org/",
+      "domain": "asvs.owasp.org",
+      "publisher": "OWASP Foundation",
+      "topics": ["security", "trust", "web", "mobile", "saas", "fintech", "healthcare", "about"],
+      "anchors": [
+        "OWASP Application Security Verification Standard (ASVS)",
+        "the OWASP ASVS security control framework",
+        "OWASP’s verification standard for production web and API security"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "owasp-top10",
+      "url": "https://owasp.org/projects/top-ten",
+      "domain": "owasp.org",
+      "publisher": "OWASP Foundation",
+      "topics": ["security", "trust", "web", "mobile", "saas", "fintech", "contact"],
+      "anchors": [
+        "the OWASP Top Ten application risk taxonomy",
+        "OWASP Top 10 web vulnerability reference",
+        "OWASP’s baseline security risk catalog"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "nist-csf",
+      "url": "https://www.nist.gov/cyberframework",
+      "domain": "www.nist.gov",
+      "publisher": "NIST",
+      "topics": ["security", "trust", "cloud", "strategy", "about", "contact", "healthcare", "fintech"],
+      "anchors": [
+        "the NIST Cybersecurity Framework (CSF)",
+        "NIST’s enterprise cybersecurity governance standard",
+        "NIST risk management guidance for cloud systems"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "nist-ai-rmf",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "domain": "www.nist.gov",
+      "publisher": "NIST",
+      "topics": ["ai", "data", "strategy", "trust", "training"],
+      "anchors": [
+        "the NIST AI Risk Management Framework",
+        "NIST’s guidelines for trustworthy AI systems",
+        "NIST AI governance and risk evaluation criteria"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "ico-uk-gdpr",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "domain": "ico.org.uk",
+      "publisher": "UK Information Commissioner’s Office",
+      "topics": ["trust", "security", "uk", "about", "contact", "healthcare", "fintech"],
+      "anchors": [
+        "UK Information Commissioner’s Office GDPR guidance",
+        "ICO resources on UK data protection obligations",
+        "official UK GDPR compliance documentation from the ICO"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "w3c-wcag",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "domain": "www.w3.org",
+      "publisher": "W3C WAI",
+      "topics": ["ux", "design", "web", "services", "home", "faq"],
+      "anchors": [
+        "W3C Web Content Accessibility Guidelines (WCAG)",
+        "W3C WAI international accessibility standards",
+        "official W3C accessibility criteria for digital interfaces"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "w3c-wcag22",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "domain": "www.w3.org",
+      "publisher": "W3C",
+      "topics": ["ux", "design", "training", "glossary"],
+      "anchors": [
+        "the W3C WCAG 2.2 technical recommendation",
+        "WCAG 2.2 conformance requirements on W3C",
+        "W3C’s latest WCAG 2.2 specification"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "nextjs-docs",
+      "url": "https://nextjs.org/docs",
+      "domain": "nextjs.org",
+      "publisher": "Next.js Documentation",
+      "topics": ["web", "saas", "ecommerce", "services", "startups", "nodejs"],
+      "anchors": [
+        "official Next.js App Router architecture documentation",
+        "Next.js server rendering and caching reference",
+        "the Next.js framework technical documentation"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "react-docs",
+      "url": "https://react.dev/learn",
+      "domain": "react.dev",
+      "publisher": "React Documentation",
+      "topics": ["web", "mobile", "ux", "training", "startups", "agency-vs-freelancer"],
+      "anchors": [
+        "official React component architecture documentation",
+        "React’s developer learning reference",
+        "the React UI engineering documentation"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "mdn-pwa",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps",
+      "domain": "developer.mozilla.org",
+      "publisher": "MDN Web Docs",
+      "topics": ["web", "mobile", "ecommerce", "nigeria", "cameroon"],
+      "anchors": [
+        "MDN Web Docs guide to Progressive Web Apps",
+        "Mozilla’s technical overview of offline-capable web apps",
+        "MDN documentation on resilient web standards"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "flutter-docs",
+      "url": "https://docs.flutter.dev/",
+      "domain": "docs.flutter.dev",
+      "publisher": "Flutter Documentation",
+      "topics": ["mobile", "react-vs-flutter", "startups"],
+      "anchors": [
+        "official Flutter cross-platform SDK documentation",
+        "Google’s Flutter framework architecture guide",
+        "Flutter developer reference documentation"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "react-native-docs",
+      "url": "https://reactnative.dev/docs/getting-started",
+      "domain": "reactnative.dev",
+      "publisher": "React Native Documentation",
+      "topics": ["mobile", "react-vs-flutter", "startups"],
+      "anchors": [
+        "official React Native platform documentation",
+        "React Native’s architecture and setup reference",
+        "Meta’s React Native developer guide"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "apple-hig",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "domain": "developer.apple.com",
+      "publisher": "Apple Developer",
+      "topics": ["mobile", "ux", "design"],
+      "anchors": [
+        "Apple Human Interface Guidelines for iOS products",
+        "Apple’s official mobile interaction design standards",
+        "Apple Developer UI guidelines"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "material-3",
+      "url": "https://m3.material.io/",
+      "domain": "m3.material.io",
+      "publisher": "Google Material Design",
+      "topics": ["ux", "design", "mobile"],
+      "anchors": [
+        "Google Material Design 3 component guidelines",
+        "Material 3 design system specifications",
+        "official Material Design 3 interface documentation"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "aws-well-architected",
+      "url": "https://aws.amazon.com/architecture/well-architected/",
+      "domain": "aws.amazon.com",
+      "publisher": "Amazon Web Services",
+      "topics": ["cloud", "devops", "saas", "uk", "cameroon", "case-studies", "strategy", "nodejs", "ai"],
+      "anchors": [
+        "the AWS Well-Architected Framework six pillars",
+        "AWS cloud architecture reliability and cost guidance",
+        "official AWS Well-Architected best practices"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "kubernetes-docs",
+      "url": "https://kubernetes.io/docs/concepts/overview/",
+      "domain": "kubernetes.io",
+      "publisher": "Cloud Native Computing Foundation",
+      "topics": ["cloud", "devops", "uk", "cameroon", "nodejs"],
+      "anchors": [
+        "official Kubernetes container orchestration overview",
+        "CNCF Kubernetes production concepts documentation",
+        "Kubernetes architecture reference documentation"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "opentelemetry-docs",
+      "url": "https://opentelemetry.io/docs/",
+      "domain": "opentelemetry.io",
+      "publisher": "OpenTelemetry (CNCF)",
+      "topics": ["cloud", "devops", "ai", "data", "nodejs", "case-studies"],
+      "anchors": [
+        "OpenTelemetry observability framework documentation",
+        "CNCF OpenTelemetry tracing and metrics reference",
+        "OpenTelemetry instrumentation standards"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "dora-metrics",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "domain": "dora.dev",
+      "publisher": "DORA Research Program",
+      "topics": ["cloud", "devops", "about", "services", "strategy", "training", "agency-vs-freelancer", "case-studies", "faq", "resources", "contact", "home"],
+      "anchors": [
+        "DORA’s four software delivery performance metrics",
+        "DORA engineering delivery and reliability benchmarks",
+        "official DORA research guidance on release cadence"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "postgresql-docs",
+      "url": "https://www.postgresql.org/docs/current/",
+      "domain": "www.postgresql.org",
+      "publisher": "PostgreSQL Global Development Group",
+      "topics": ["web", "saas", "ai", "data", "fintech", "nodejs"],
+      "anchors": [
+        "official PostgreSQL relational database documentation",
+        "PostgreSQL current release technical manual",
+        "PostgreSQL database indexing and integrity reference"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "stripe-payments",
+      "url": "https://docs.stripe.com/payments",
+      "domain": "docs.stripe.com",
+      "publisher": "Stripe Documentation",
+      "topics": ["ecommerce", "saas", "fintech", "canada"],
+      "anchors": [
+        "Stripe’s payments integration architecture documentation",
+        "official Stripe checkout and webhook reference",
+        "Stripe developer guidelines for recurring billing"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "itu-nigeria-ddd",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/DDD/ddd_NGA.pdf",
+      "domain": "www.itu.int",
+      "publisher": "International Telecommunication Union",
+      "topics": ["statistics", "nigeria", "strategy"],
+      "anchors": [
+        "ITU Digital Development Dashboard for Nigeria (PDF)",
+        "International Telecommunication Union Nigeria ICT dataset",
+        "official ITU Nigeria internet access statistics"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "nbs-nigeria",
+      "url": "https://www.nigerianstat.gov.ng/",
+      "domain": "www.nigerianstat.gov.ng",
+      "publisher": "National Bureau of Statistics (Nigeria)",
+      "topics": ["statistics", "nigeria", "about"],
+      "anchors": [
+        "Nigeria’s National Bureau of Statistics official portal",
+        "National Bureau of Statistics economic and ICT releases",
+        "official NBS Nigeria statistical publications"
+      ],
+      "lastVerified": "2026-12-26",
+      "status": 200
+    }
+  ]
+}

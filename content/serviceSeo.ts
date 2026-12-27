@@ -41,7 +41,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     slug: "mobile-app-development",
     answer:
-      "Custom mobile app development covers native iOS and Android or a shared React Native or Flutter codebase. EL-HUB VENTURES ships MVPs through store launch for USA, Canada, and Nigeria teams, including App Store and Play Store submission support.",
+      "EL-HUB VENTURES is a custom mobile app development company building native iOS (Swift), Android (Kotlin), and cross-platform Flutter and React Native applications for USA, Canada, UK, and Nigeria teams — with 100% client IP ownership, App Store & Play Store submission, and a written proposal within 48 hours.",
     longDescription:
       "Choosing native Swift/Kotlin versus Flutter or React Native is a commercial decision, not a fashion one. Native is right when platform APIs, performance, or store positioning demand it. Cross-platform is right when one product team must ship iOS and Android on the same budget and the UI can share a design system. We start with product scope, security, and offline rules, then prototype the critical flows before engineering. Launch work includes store listings, privacy questionnaires, crash reporting, and a release train. Security practices include secure storage, TLS, and least-privilege APIs. After launch we can retain for iteration, ASO, and backend scale.",
     definitions: [
@@ -125,7 +125,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     slug: "ui-ux-design",
     answer:
-      "UI/UX design services cover research, information architecture, wireframes, and design systems. EL-HUB VENTURES produces conversion-focused interfaces for Nigeria, USA, and Cameroon product teams before engineering starts.",
+      "EL-HUB VENTURES provides UI/UX design and product redesign services covering user research, information architecture, interactive prototypes, and accessible Figma design systems for startups and enterprise teams across the USA, UK, Nigeria, and Cameroon.",
     longDescription:
       "Design that never ships is theatre. We interview, map journeys, and decide what not to build. Wireframes and prototypes are reviewed with operators, then a Figma system gives engineering tokens, states, and accessibility notes. Responsive and WCAG-oriented patterns are default. Conversion work is measured against funnel steps, not opinions about color. Design systems reduce later redesign cost when the product adds roles or locales.",
     definitions: [
@@ -231,7 +231,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     slug: "cloud-devops",
     answer:
-      "Cloud and DevOps consulting covers AWS-ready architecture, containers, and CI/CD. EL-HUB VENTURES helps UK, Canada, and Nigeria teams migrate with rollback paths so releases stop being events.",
+      "EL-HUB VENTURES delivers AWS DevOps consulting, cloud architecture, Kubernetes containerization, Terraform IaC, and CI/CD automation for UK, Canadian, and Nigerian teams — focused on predictable cloud ROI, OWASP security baselines, and zero-drama releases.",
     longDescription:
       "Cloud spend without observability is a tax. We design accounts, networking, and environments, then containerize where it helps operators. Terraform and pipelines make infrastructure reviewable. Kubernetes is used when the workload needs it — not as a default. Migrations are phased with documented rollback. Cost reviews sit beside reliability: right-size, cache, and retire idle resources. Security baselines include secrets management, least privilege, and HTTPS everywhere.",
     definitions: [

@@ -6,6 +6,7 @@ import { TestimonialReviewModal } from "@/components/interactive/TestimonialRevi
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
@@ -81,6 +82,7 @@ export default function CaseStudiesPage() {
         </Container>
       </section>
 
+      <TopicMeshSection path="/case-studies" surface="raised" />
       <CtaBand />
       <JsonLd
         data={collectionItemListJsonLd({

@@ -7,6 +7,7 @@ import { ProtectedDocLink } from "@/components/layout/ProtectedDocLink";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
@@ -261,6 +262,7 @@ export default function TrustCenterPage() {
         </Container>
       </section>
 
+      <TopicMeshSection path="/trust" surface="raised" />
       <CtaBand
         title="Need a mutual NDA or vendor security questionnaire completed?"
         description="Send your procurement checklist or NDA draft. Our leadership and cloud security principals respond within one business day."

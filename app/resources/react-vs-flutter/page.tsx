@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
@@ -107,6 +108,11 @@ export default function ComparisonPage() {
           </p>
         </Container>
       </section>
+      <TopicMeshSection
+        path="/resources/react-vs-flutter"
+        excludeInternalTargets={["/services/mobile-app-development", "/services/web-development", "/contact"]}
+        surface="raised"
+      />
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd data={howTo} />

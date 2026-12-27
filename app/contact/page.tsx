@@ -7,6 +7,7 @@ import { GlobalHubsExplorer } from "@/components/interactive/GlobalHubsExplorer"
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -110,6 +111,8 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
+
+      <TopicMeshSection path="/contact" surface="raised" />
 
       <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       <JsonLd

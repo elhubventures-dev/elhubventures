@@ -1,0 +1,564 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-26T23:59:59Z",
+  "notes": "Provided keyword registry grounded directly in the owner's 16-month Google Search Console (Queries_2cadd83c.csv, Pages_94c52e61.csv) and Bing Webmaster Tools (elhubventures.com_KeywordReport_12_26_2026.csv) exports. Strict 1-to-1 primary target mapping prevents keyword cannibalization.",
+  "keywords": [
+    {
+      "keyword": "EL-HUB VENTURES",
+      "variants": [
+        "web and mobile engineering firm",
+        "elhub nigeria",
+        "custom software engineering partner"
+      ],
+      "priority": 1,
+      "intent": "navigational",
+      "target": "/",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC + Bing brand head terms (el hub: 567 imp; el hub ventures: pos 1, 100% CTR on Bing; elhub nigeria: pos 2)"
+    },
+    {
+      "keyword": "digital engineering services",
+      "variants": [
+        "custom software practices",
+        "full-stack engineering services",
+        "product and platform services"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services",
+      "pages": [],
+      "source": "provided",
+      "notes": "Services index hub (73 combined GSC impressions across www + apex)"
+    },
+    {
+      "keyword": "software delivery case studies",
+      "variants": [
+        "digital agency case studies nigeria",
+        "engineering delivery examples",
+        "production build dossiers"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/case-studies",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: digital agency case studies nigeria; 77 combined impressions across /case-studies + legacy .html"
+    },
+    {
+      "keyword": "Abuja software engineering firm",
+      "variants": [
+        "EL-HUB VENTURES leadership",
+        "four-hub delivery team",
+        "Nigeria UK Canada software firm"
+      ],
+      "priority": 1,
+      "intent": "navigational",
+      "target": "/about",
+      "pages": [],
+      "source": "provided",
+      "notes": "About page (106 combined GSC impressions across www + apex)"
+    },
+    {
+      "keyword": "software project brief",
+      "variants": [
+        "request a scoped proposal",
+        "book an engineering discovery call",
+        "contact EL-HUB VENTURES"
+      ],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/contact",
+      "pages": [],
+      "source": "provided",
+      "notes": "Primary conversion page (130 GSC impressions, 2 clicks)"
+    },
+    {
+      "keyword": "software IP ownership and security",
+      "variants": [
+        "NDPR GDPR PIPEDA compliance",
+        "mutual NDA engineering workflow",
+        "OWASP cloud security trust center"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/trust",
+      "pages": [],
+      "source": "provided",
+      "notes": "Enterprise security, IP ownership, and regional compliance Trust Center"
+    },
+    {
+      "keyword": "executive software brief exporter",
+      "variants": [
+        "printable architecture brief",
+        "project scope PDF summary",
+        "stakeholder brief builder"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/brief",
+      "pages": [],
+      "source": "provided",
+      "notes": "Unified interactive Print/PDF executive brief utility"
+    },
+    {
+      "keyword": "technical engineering insights",
+      "variants": [
+        "software architecture guides",
+        "engineering and SEO field notes",
+        "digital product resource hub"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/resources",
+      "pages": [],
+      "source": "provided",
+      "notes": "Insights hub (60 combined GSC impressions)"
+    },
+    {
+      "keyword": "custom web development agency",
+      "variants": [
+        "website design company in nigeria uk usa canada",
+        "Next.js web application development",
+        "full-stack web engineering"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/web-development",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC proven clicks (7.69% CTR, pos 8.31) + query: website design company in nigeria uk usa canada"
+    },
+    {
+      "keyword": "custom mobile app development",
+      "variants": [
+        "custom mobile application development",
+        "custom mobile app development company in usa",
+        "custom mobile app development company canada",
+        "cross platform app development in usa"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/mobile-app-development",
+      "pages": [],
+      "source": "provided",
+      "notes": "Top striking-distance GSC page (797 combined impressions; custom mobile app development: 421 imp at pos 13.76)"
+    },
+    {
+      "keyword": "custom saas developer",
+      "variants": [
+        "e-commerce and SaaS development",
+        "multi-tenant SaaS engineering",
+        "custom storefront development"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/ecommerce-saas",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: custom saas developer (pos 16.75; 34 combined impressions)"
+    },
+    {
+      "keyword": "AI and data engineering solutions",
+      "variants": [
+        "enterprise AI assistants",
+        "predictive analytics engineering",
+        "executive KPI dashboards"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/services/ai-data-solutions",
+      "pages": [],
+      "source": "provided",
+      "notes": "31 combined GSC impressions across www + apex (pos 13-17)"
+    },
+    {
+      "keyword": "ui ux design services",
+      "variants": [
+        "ui/ux design services usa",
+        "ux/ui redesign services",
+        "Figma design systems"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/ui-ux-design",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC striking-distance queries: ui/ux design services usa (12 imp, pos 13.67), ui design service (pos 12.67), ux/ui redesign services (pos 19)"
+    },
+    {
+      "keyword": "technical SEO and GEO services",
+      "variants": [
+        "local seo abuja",
+        "seo for startups in nigeria",
+        "organic search growth retainers"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/seo-services",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC proven click (71 combined imp) + queries: local seo abuja, seo for startups in nigeria"
+    },
+    {
+      "keyword": "digital transformation strategy",
+      "variants": [
+        "digital transformation services in usa",
+        "legacy system modernization",
+        "enterprise workflow automation"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/services/digital-strategy",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: digital transformation services in usa"
+    },
+    {
+      "keyword": "corporate engineering training",
+      "variants": [
+        "technical team enablement",
+        "engineering leadership advisory",
+        "cloud and software workshops"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/services/training-consulting",
+      "pages": [],
+      "source": "provided",
+      "notes": "31 combined GSC impressions across www + apex"
+    },
+    {
+      "keyword": "aws devops consulting",
+      "variants": [
+        "devops consultancy uk",
+        "devops services uk",
+        "aws devops consulting company",
+        "cloud architecture devops consulting"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/services/cloud-devops",
+      "pages": [],
+      "source": "provided",
+      "notes": "Major GSC UK/US commercial DevOps cluster (150+ combined impressions across pos 12-22)"
+    },
+    {
+      "keyword": "software and SEO glossary",
+      "variants": [
+        "engineering terminology guide",
+        "GEO and cloud definitions",
+        "digital product vocabulary"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/resources/glossary",
+      "pages": [],
+      "source": "provided",
+      "notes": "Glossary hub (pos 8 in GSC)"
+    },
+    {
+      "keyword": "software agency FAQ",
+      "variants": [
+        "engineering engagement questions",
+        "project pricing and timeline FAQs",
+        "security and handover answers"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/resources/faq",
+      "pages": [],
+      "source": "provided",
+      "notes": "FAQ hub (9 combined GSC impressions, pos 5.33 on www)"
+    },
+    {
+      "keyword": "React Native vs Flutter for MVPs",
+      "variants": [
+        "cross-platform mobile comparison",
+        "Flutter vs React Native guide",
+        "choosing an MVP mobile stack"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/resources/react-vs-flutter",
+      "pages": [],
+      "source": "provided",
+      "notes": "Technical comparison page supporting mobile practice"
+    },
+    {
+      "keyword": "Nigeria digital ICT statistics",
+      "variants": [
+        "ITU and World Bank Nigeria data",
+        "public ICT market benchmarks",
+        "verified Nigeria internet figures"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/resources/statistics",
+      "pages": [],
+      "source": "provided",
+      "notes": "Source-linked guide to public ICT statistics"
+    },
+    {
+      "keyword": "agency vs freelancer digital marketing nigeria",
+      "variants": [
+        "web development agency vs freelancer",
+        "hiring a delivery firm vs freelancer",
+        "outsourcing risk comparison"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/resources/agency-vs-freelancer",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: agency vs freelancer digital marketing nigeria (14 imp, pos 28)"
+    },
+    {
+      "keyword": "best web development agency nigeria",
+      "variants": [
+        "evaluating Nigeria web agencies",
+        "Nigeria web engineering selection guide"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/best-web-development-agency-nigeria",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC indexed at pos 13.5"
+    },
+    {
+      "keyword": "custom saas developers usa",
+      "variants": [
+        "US SaaS development partner guide",
+        "multi-tenant SaaS team selection"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/insights/custom-saas-developers-usa",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC indexed at pos 15.67"
+    },
+    {
+      "keyword": "aws consulting uk",
+      "variants": [
+        "UK AWS DevOps setup guide",
+        "aws cloud consulting uk"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/aws-cloud-devops-consulting-uk",
+      "pages": [],
+      "source": "provided",
+      "notes": "209 combined GSC impressions (disambiguated from /services/cloud-devops commercial head term)"
+    },
+    {
+      "keyword": "fintech software development canada",
+      "variants": [
+        "Canadian fintech engineering trends",
+        "regulated fintech builds in Canada"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/fintech-software-development-canada",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC indexed at pos 10"
+    },
+    {
+      "keyword": "tech agency cameroon",
+      "variants": [
+        "Cameroon digital strategy guide",
+        "West Africa digital transformation"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/tech-agency-cameroon-digital-strategy",
+      "pages": [],
+      "source": "provided",
+      "notes": "Cameroon hub insight article"
+    },
+    {
+      "keyword": "react vs flutter for mvp 2026",
+      "variants": [
+        "2026 mobile MVP stack benchmark",
+        "React Native vs Flutter trade-offs"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/insights/react-vs-flutter-mvp-2026",
+      "pages": [],
+      "source": "provided",
+      "notes": "Mobile MVP comparison insight"
+    },
+    {
+      "keyword": "scaling web apps in Nigeria",
+      "variants": [
+        "high-traffic Nigeria web architecture",
+        "web scalability engineering lessons"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/scaling-web-apps-nigeria",
+      "pages": [],
+      "source": "provided",
+      "notes": "24 combined GSC impressions across www + apex"
+    },
+    {
+      "keyword": "mobile app development security usa",
+      "variants": [
+        "US mobile app security practices",
+        "hardening iOS and Android apps"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/mobile-app-development-security-usa",
+      "pages": [],
+      "source": "provided",
+      "notes": "Disambiguated from /services/mobile-app-development commercial head terms"
+    },
+    {
+      "keyword": "cloud operations roi",
+      "variants": [
+        "maximizing UK cloud DevOps ROI",
+        "cloud computing roi optimization"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/maximizing-cloud-roi-uk",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC queries: cloud operations roi (8 imp), devops roi (7 imp), 31 page impressions"
+    },
+    {
+      "keyword": "Canadian e-commerce web strategies",
+      "variants": [
+        "Canada online storefront architecture",
+        "high-converting Canadian commerce"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/ecommerce-canadian-web-dev",
+      "pages": [],
+      "source": "provided",
+      "notes": "Canadian e-commerce insight"
+    },
+    {
+      "keyword": "startup UI/UX design in Cameroon",
+      "variants": [
+        "Cameroon product design innovation",
+        "startup UX patterns in Africa"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/ui-ux-design-startups-cameroon",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC indexed at pos 17.17"
+    },
+    {
+      "keyword": "nigerian developers for europe",
+      "variants": [
+        "outsource tech talent from Nigeria",
+        "it outsourcing nigeria to europe"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/outsource-tech-talent-nigeria",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC queries: nigerian developers for europe, it outsourcing nigeria to europe"
+    },
+    {
+      "keyword": "enterprise Node.js architecture",
+      "variants": [
+        "node enterprise",
+        "scalable Node.js backend patterns"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/enterprise-nodejs-architecture-us",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: node enterprise (16 combined page impressions)"
+    },
+    {
+      "keyword": "uk serverless architecture market",
+      "variants": [
+        "serverless DevOps in the UK",
+        "event-driven UK cloud pipelines"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/serverless-devops-uk",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC query: uk serverless architecture market (67 imp; 170 combined page impressions)"
+    },
+    {
+      "keyword": "healthcare mobile app development service canada",
+      "variants": [
+        "healthcare software development canada",
+        "PIPEDA healthcare mobile apps"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/insights/healthcare-app-development-canada",
+      "pages": [],
+      "source": "provided",
+      "notes": "GSC striking-distance query (21 imp at pos 21.62; 25 page impressions)"
+    },
+    {
+      "keyword": "cloud services in Cameroon",
+      "variants": [
+        "Cameroon cloud modernization",
+        "scaling digital operations in Central Africa"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/expanding-digital-operations-cameroon",
+      "pages": [],
+      "source": "provided",
+      "notes": "Cameroon cloud modernization insight"
+    },
+    {
+      "keyword": "seo services nigeria",
+      "variants": [
+        "Nigerian SEO ROI breakdown",
+        "organic acquisition for Nigerian agencies"
+      ],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/insights/roi-seo-services-nigerian-agencies",
+      "pages": [],
+      "source": "provided",
+      "notes": "Nigeria SEO ROI insight"
+    },
+    {
+      "keyword": "sustainable US startup tech stacks",
+      "variants": [
+        "2026 US startup architecture choices",
+        "production startup stack patterns"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/tech-stacks-successful-us-startups",
+      "pages": [],
+      "source": "provided",
+      "notes": "US startup architecture insight"
+    },
+    {
+      "keyword": "UK tech and global IT integrations",
+      "variants": [
+        "cross-border UK system integration",
+        "enterprise API integration UK"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/insights/bridging-gap-uk-tech",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK global IT integration insight"
+    }
+  ]
+}

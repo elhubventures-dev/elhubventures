@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnswerCapsule } from "@/components/seo/AnswerCapsule";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TopicMeshSection } from "@/components/seo/TopicMeshSection";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
@@ -70,15 +71,6 @@ export default function StatisticsPage() {
               target="_blank"
             >
               ITU Digital Development Dashboard — Nigeria (PDF)
-            </a>
-            . ITU’s global statistics landing page is{" "}
-            <a
-              className="font-semibold text-ink hover:text-gold"
-              href="https://www.itu.int/en/ITU-D/Statistics/pages/stat/default.aspx"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              ITU Statistics
             </a>
             .
           </p>
@@ -153,6 +145,12 @@ export default function StatisticsPage() {
           </div>
         </Container>
       </section>
+      <TopicMeshSection
+        path="/resources/statistics"
+        excludeInternalTargets={["/services/web-development", "/case-studies", "/contact"]}
+        hideOutbound
+        surface="raised"
+      />
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       <JsonLd data={faqJsonLd(FAQS)} />
